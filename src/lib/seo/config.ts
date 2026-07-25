@@ -1,6 +1,7 @@
 import { cache } from "react";
-import { unstable_cache, revalidateTag } from "next/cache";
+import { unstable_cache } from "next/cache";
 import { getStore } from "@/lib/data/store";
+import { expireTag } from "@/lib/cache/revalidate";
 import { DEFAULT_SEO_CONFIG } from "./defaults";
 import type { SeoConfig, SeoGlobalSettings, SeoPageEntry, SeoPageKey } from "./types";
 
@@ -25,7 +26,7 @@ export const getSeoConfig = cache(
 );
 
 export function revalidateSeoTag() {
-  revalidateTag("seo", "default");
+  expireTag("seo");
 }
 
 export async function updateSeoConfig(data: {

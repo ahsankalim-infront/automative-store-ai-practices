@@ -1,6 +1,7 @@
 import { cache } from "react";
-import { unstable_cache, revalidateTag } from "next/cache";
+import { unstable_cache } from "next/cache";
 import { getStore } from "@/lib/data/store";
+import { expireTag } from "@/lib/cache/revalidate";
 import {
   DEFAULT_ABOUT_JOURNEY_SECTION,
   DEFAULT_ABOUT_LEADERSHIP_SECTION,
@@ -37,11 +38,11 @@ export const getAboutLeadershipSection = cache(
 );
 
 export function revalidateAboutJourneySectionTag(): void {
-  revalidateTag("about-journey-section", "default");
+  expireTag("about-journey-section");
 }
 
 export function revalidateAboutLeadershipSectionTag(): void {
-  revalidateTag("about-leadership-section", "default");
+  expireTag("about-leadership-section");
 }
 
 export async function updateAboutJourneySection(
@@ -62,7 +63,7 @@ export async function updateAboutJourneySection(
   }
 
   revalidateAboutJourneySectionTag();
-  revalidateTag("about-content", "default");
+  expireTag("about-content");
   return updated;
 }
 
@@ -84,6 +85,6 @@ export async function updateAboutLeadershipSection(
   }
 
   revalidateAboutLeadershipSectionTag();
-  revalidateTag("about-content", "default");
+  expireTag("about-content");
   return updated;
 }

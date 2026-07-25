@@ -13,7 +13,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ resource: 
 
   const item = await ops.get(id);
   if (!item) return notFound("Record not found");
-  return ok(item);
+  return ok(item, 200, 0);
 }
 
 export async function PUT(request: Request, { params }: { params: Promise<{ resource: string; id: string }> }) {
@@ -30,7 +30,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ reso
     if (!item) return notFound("Record not found");
     revalidateEntityCache(resource);
     await logAdminResourceAction(request, auth, resource, "update", id);
-    return ok(item);
+    return ok(item, 200, 0);
   } catch (e) {
     await logAdminResourceAction(request, auth, resource, "update", id, "failure");
     return fail(e instanceof Error ? e.message : "Update failed", 400);
@@ -53,5 +53,5 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ r
   if (!deleted) return notFound("Record not found");
   revalidateEntityCache(resource);
   await logAdminResourceAction(request, auth, resource, "delete", id);
-  return ok({ deleted: true });
+  return ok({ deleted: true }, 200, 0);
 }

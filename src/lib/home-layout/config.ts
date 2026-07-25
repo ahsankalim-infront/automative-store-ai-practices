@@ -1,6 +1,7 @@
 import { cache } from "react";
-import { unstable_cache, revalidateTag } from "next/cache";
+import { unstable_cache } from "next/cache";
 import { getStore } from "@/lib/data/store";
+import { expireTag } from "@/lib/cache/revalidate";
 import {
   DEFAULT_HOME_LAYOUT,
   normalizeSectionList,
@@ -37,7 +38,7 @@ export async function getHomeSectionOrder(viewport: "desktop" | "mobile"): Promi
 }
 
 export function revalidateHomeLayoutTag() {
-  revalidateTag("home-layout", "default");
+  expireTag("home-layout");
 }
 
 export async function updateHomeLayout(data: {

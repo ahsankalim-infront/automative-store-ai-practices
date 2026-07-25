@@ -1,4 +1,5 @@
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath } from "next/cache";
+import { expireTags } from "@/lib/cache/revalidate";
 
 export type CacheGroupId =
   | "catalog"
@@ -77,12 +78,8 @@ export function getAllCacheTags(): string[] {
 }
 
 export function clearCacheTags(tags: string[]): string[] {
-  const cleared: string[] = [];
-  for (const tag of tags) {
-    revalidateTag(tag, "default");
-    cleared.push(tag);
-  }
-  return cleared;
+  expireTags(tags);
+  return [...tags];
 }
 
 export function clearCacheGroup(groupId: CacheGroupId): { groupId: CacheGroupId; tags: string[] } {

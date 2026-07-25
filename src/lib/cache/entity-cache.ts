@@ -1,4 +1,4 @@
-import { revalidateTag } from "next/cache";
+import { expireStorefrontPaths, expireTags } from "@/lib/cache/revalidate";
 
 /**
  * Maps logical resources / collection names → Next.js cache tags to invalidate
@@ -53,8 +53,17 @@ const ENTITY_CACHE_TAGS: Record<string, string[]> = {
 export function revalidateEntityCache(resource: string): string[] {
   const tags = ENTITY_CACHE_TAGS[resource];
   if (!tags?.length) return [];
-  for (const tag of tags) {
-    revalidateTag(tag, "default");
+  expireTags(tags);
+  // Catalog / marketing / content changes should refresh storefront HTML too.
+  const storefrontResources = new Set([
+    "products", "categories", "brands", "vehicles", "vehicle-makes",
+    "blogs", "services", "stores", "banners", "bundleOffers", "bundle-offers",
+    "aboutTeam", "about-team", "aboutMilestones", "about-milestones",
+    "heroSlides", "hero-slides", "promotionPopups", "promotion-popups",
+    "reviews", "settings", "home-layout", "seo",
+  ]);
+  if (storefrontResources.has(resource)) {
+    expireStorefrontPaths();
   }
   return tags;
 }

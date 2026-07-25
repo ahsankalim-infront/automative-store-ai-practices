@@ -14,7 +14,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ resource: 
   if (!ops) return notFound("Unknown resource");
 
   const items = await ops.list();
-  return ok(items);
+  return ok(items, 200, 0);
 }
 
 export async function POST(request: Request, { params }: { params: Promise<{ resource: string }> }) {
@@ -31,7 +31,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ res
     revalidateEntityCache(resource);
     const entityId = typeof item === "object" && item && "id" in item ? String(item.id) : undefined;
     await logAdminResourceAction(request, auth, resource, "create", entityId);
-    return ok(item, 201);
+    return ok(item, 201, 0);
   } catch (e) {
     await logAdminResourceAction(request, auth, resource, "create", undefined, "failure");
     return fail(e instanceof Error ? e.message : "Create failed", 400);

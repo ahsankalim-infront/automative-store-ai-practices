@@ -1,6 +1,7 @@
 import { cache } from "react";
-import { unstable_cache, revalidateTag } from "next/cache";
+import { unstable_cache } from "next/cache";
 import { getStore } from "@/lib/data/store";
+import { expireTag } from "@/lib/cache/revalidate";
 import { DEFAULT_BUNDLE_OFFERS_SECTION } from "./defaults";
 import type { BundleOffersSectionConfig } from "@/types";
 
@@ -20,7 +21,7 @@ export const getBundleOffersSection = cache(
 );
 
 export function revalidateBundleOffersSectionTag() {
-  revalidateTag("bundle-offers-section", "default");
+  expireTag("bundle-offers-section");
 }
 
 export async function updateBundleOffersSection(
@@ -41,6 +42,6 @@ export async function updateBundleOffersSection(
   }
 
   revalidateBundleOffersSectionTag();
-  revalidateTag("bundle-offers", "default");
+  expireTag("bundle-offers");
   return updated;
 }
