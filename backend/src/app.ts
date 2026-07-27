@@ -6,7 +6,7 @@ import { fileURLToPath } from "url";
 import { registerApiRoutes } from "./adapters/register-routes";
 import { getBackendRoot } from "./paths";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const moduleDir = path.dirname(fileURLToPath(import.meta.url));
 
 const MULTIPART_MAX_BYTES = 15 * 1024 * 1024;
 
@@ -78,7 +78,7 @@ export async function createApp() {
     });
   });
 
-  const apiDir = path.join(__dirname, "routes", "api");
+  const apiDir = path.join(moduleDir, "routes", "api");
   const mounted = await registerApiRoutes(app, apiDir);
 
   app.use(

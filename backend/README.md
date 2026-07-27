@@ -21,6 +21,44 @@ From the project root you can also run:
 npm run dev:backend
 ```
 
+## Production build (cPanel)
+
+```bash
+cd backend
+npm install
+npm run build
+npm start
+```
+
+- `npm run build` compiles TypeScript → `dist/`
+- `npm start` runs `node dist/index.js` (no `tsx` needed on the server)
+
+### cPanel Node.js app settings
+
+| Setting | Value |
+|--------|--------|
+| Application root | `backend` (folder you upload) |
+| Application startup file | `dist/index.js` |
+| Application URL / port | match your `PORT` in `.env` |
+
+**Upload checklist**
+
+1. Run `npm run build` locally (or on the server after `npm install`).
+2. Upload the `backend` folder including `dist/`, `package.json`, `package-lock.json`, `.env`, `public/`, and `data/`.
+3. On the server: `npm install --omit=dev` (production deps only).
+4. Set startup file to `dist/index.js` and restart the app.
+5. Ensure MySQL credentials in `.env` match phpMyAdmin.
+
+Optional env overrides on the server:
+
+```env
+BACKEND_ROOT=/home/USER/backend
+APP_ROOT=/home/USER/backend
+PORT=4000
+```
+
+If you only deploy the backend folder (not the whole monorepo), set `APP_ROOT` to that same backend path (or wherever your shared `data/` lives).
+
 ## MySQL + phpMyAdmin
 
 1. Start MySQL (XAMPP / WAMP / MySQL service).
