@@ -1,6 +1,7 @@
 import { registerUser } from "@/lib/services/auth.service";
 import { ok, fail } from "@/lib/api/helpers";
 import { logActivityFromRequest } from "@/lib/activity-log";
+import { authCookieOptions } from "@/lib/auth/cookie";
 
 export async function POST(request: Request) {
   let email = "";
@@ -20,13 +21,7 @@ export async function POST(request: Request) {
       actorRole: result.user.role,
     });
     const res = ok(result);
-    res.cookies.set("auth_token", result.token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: 604800,
-      path: "/",
-    });
+    res.cookies.set("auth_token", result.token, authCookieOptions());
     return res;
   } catch (e) {
     await logActivityFromRequest(request, {

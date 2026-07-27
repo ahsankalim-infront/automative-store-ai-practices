@@ -6,14 +6,12 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import toast from "react-hot-toast";
-import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/store/auth-store";
 import { useBrand } from "@/lib/brand/brand-context";
 import { BrandLogo } from "@/components/brand/logo";
 
 export default function RegisterPage() {
   const brand = useBrand();
-  const router = useRouter();
   const register = useAuthStore((s) => s.register);
   const isLoading = useAuthStore((s) => s.isLoading);
   const [form, setForm] = useState({ name: "", email: "", phone: "", password: "", confirm: "" });
@@ -31,7 +29,7 @@ export default function RegisterPage() {
     });
     if (result.ok) {
       toast.success(`Account created! Welcome to ${brand.name}`);
-      router.push("/dashboard");
+      window.location.assign("/dashboard");
     } else {
       toast.error(result.error || "Registration failed");
     }

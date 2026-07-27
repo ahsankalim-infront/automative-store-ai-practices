@@ -6,14 +6,12 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import toast from "react-hot-toast";
-import { useRouter } from "next/navigation";
 import { BrandLogo } from "@/components/brand/logo";
 import { useAuthStore } from "@/store/auth-store";
 
 const ADMIN_ROLES = ["admin", "manager", "staff"];
 
 export default function LoginPage() {
-  const router = useRouter();
   const login = useAuthStore((s) => s.login);
   const isLoading = useAuthStore((s) => s.isLoading);
   const [email, setEmail] = useState("");
@@ -27,7 +25,8 @@ export default function LoginPage() {
     if (result.ok) {
       toast.success("Welcome back! Logged in successfully.");
       const isAdmin = result.user && ADMIN_ROLES.includes(result.user.role);
-      router.replace(isAdmin ? "/admin" : "/dashboard");
+      // Hard navigation so middleware sees the auth_token cookie
+      window.location.assign(isAdmin ? "/admin" : "/dashboard");
     } else {
       toast.error(result.error || "Login failed");
     }
