@@ -1,6 +1,6 @@
 import { getDataSource } from "./config";
-import { getJsonStore } from "./json/json-store";
-import { getMysqlStore } from "./mysql/mysql-store";
+import { getJsonStore, resetJsonStore } from "./json/json-store";
+import { getMysqlStore, resetMysqlStore, resetMysqlPool } from "./mysql/mysql-store";
 import type { IJsonStore } from "./types";
 
 let store: IJsonStore | null = null;
@@ -15,4 +15,7 @@ export function getStore(): IJsonStore {
 
 export function resetStore() {
   store = null;
+  resetJsonStore();
+  resetMysqlStore();
+  void resetMysqlPool();
 }

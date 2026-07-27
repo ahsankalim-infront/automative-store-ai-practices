@@ -15,15 +15,17 @@ import {
   type Row,
 } from "./entity-tables";
 
-const POOL_CONFIG = {
-  host: process.env.MYSQL_HOST || "localhost",
-  port: Number(process.env.MYSQL_PORT || 3306),
-  user: process.env.MYSQL_USER || "root",
-  password: process.env.MYSQL_PASSWORD || "",
-  database: process.env.MYSQL_DATABASE || "autozone_store",
-  waitForConnections: true,
-  connectionLimit: 10,
-};
+function getPoolConfig() {
+  return {
+    host: process.env.MYSQL_HOST || "localhost",
+    port: Number(process.env.MYSQL_PORT || 3306),
+    user: process.env.MYSQL_USER || "root",
+    password: process.env.MYSQL_PASSWORD || "",
+    database: process.env.MYSQL_DATABASE || "autozone_store",
+    waitForConnections: true,
+    connectionLimit: 10,
+  };
+}
 
 let pool: mysql.Pool | null = null;
 
@@ -37,8 +39,17 @@ function logSql(sql: string) {
 }
 
 function getPool(): mysql.Pool {
-  if (!pool) pool = mysql.createPool(POOL_CONFIG);
+  // Build from process.env at connect time (after dotenv in production bundle)
+  if (!pool) pool = mysql.createPool(getPoolConfig());
   return pool;
+}
+
+/** Close pool so next getPool() re-reads env (used after dotenv / tests). */
+export async function resetMysqlPool(): Promise<void> {
+  if (pool) {
+    await pool.end().catch(() => undefined);
+    pool = null;
+  }
 }
 
 async function exec(

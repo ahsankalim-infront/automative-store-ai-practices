@@ -1,5 +1,4 @@
-import path from "path";
-import { getAppRoot } from "@/paths";
+import { getJsonDataDir } from "@/paths";
 
 export type DataSourceType = "json" | "mysql";
 
@@ -8,6 +7,17 @@ export function getDataSource(): DataSourceType {
   return source === "mysql" ? "mysql" : "json";
 }
 
-export const JSON_DATA_DIR = path.join(getAppRoot(), "data", "json");
+/** Resolved at call time so production dotenv / APP_ROOT are respected. */
+export function getJsonDataDirPath(): string {
+  return getJsonDataDir();
+}
+
+/** Public site URL — read at call time (after dotenv in production bundle). */
+export function getAppUrl(): string {
+  return process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+}
+
+/** @deprecated Prefer getAppUrl() */
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+
 export const ADMIN_ROLES = ["admin", "manager", "staff"] as const;

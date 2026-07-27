@@ -1,11 +1,11 @@
 import { readFile, writeFile, mkdir, stat } from "fs/promises";
 import { existsSync } from "fs";
 import path from "path";
-import { JSON_DATA_DIR } from "../config";
+import { getJsonDataDir } from "@/paths";
 import type { IJsonStore } from "../types";
 
 function filePath(collection: string) {
-  return path.join(JSON_DATA_DIR, `${collection}.json`);
+  return path.join(getJsonDataDir(), `${collection}.json`);
 }
 
 type CacheEntry = { mtimeMs: number; data: unknown[] };
@@ -14,8 +14,9 @@ export class JsonStore implements IJsonStore {
   private memoryCache = new Map<string, CacheEntry>();
 
   private async ensureDir() {
-    if (!existsSync(JSON_DATA_DIR)) {
-      await mkdir(JSON_DATA_DIR, { recursive: true });
+    const dir = getJsonDataDir();
+    if (!existsSync(dir)) {
+      await mkdir(dir, { recursive: true });
     }
   }
 
@@ -77,4 +78,8 @@ let jsonStore: JsonStore | null = null;
 export function getJsonStore(): JsonStore {
   if (!jsonStore) jsonStore = new JsonStore();
   return jsonStore;
+}
+
+export function resetJsonStore(): void {
+  jsonStore = null;
 }

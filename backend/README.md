@@ -49,12 +49,33 @@ npm start
 4. Set startup file to `dist/index.js` and restart the app.
 5. Ensure MySQL credentials in `.env` match phpMyAdmin.
 
+### Catalog APIs return empty / error (products, categories, brands)
+
+Check `GET /health` — it reports `dataSource`, `mysqlOk`, `appRoot`, and `jsonDataDir`.
+
+**If `DATA_SOURCE=mysql` (recommended on cPanel)**
+
+1. Import SQL from `database/mysql/` into phpMyAdmin (same DB name as `MYSQL_DATABASE`).
+2. Set `.env` MySQL values to match cPanel → MySQL Databases (user often looks like `cpaneluser_dbname`).
+3. `MYSQL_HOST` is usually `localhost` on cPanel.
+4. Restart the Node app after editing `.env`.
+
+**If `DATA_SOURCE=json`**
+
+1. Upload the monorepo `data/json/` folder (products.json, categories.json, brands.json, …).
+2. Set `APP_ROOT` to the folder that **contains** `data/json` (absolute path), e.g. `/home/USER/backend` if you copied `data` into the backend folder.
+
 Optional env overrides on the server:
 
 ```env
 BACKEND_ROOT=/home/USER/backend
 APP_ROOT=/home/USER/backend
 PORT=4000
+DATA_SOURCE=mysql
+MYSQL_HOST=localhost
+MYSQL_USER=cpaneluser_dbuser
+MYSQL_PASSWORD=your_password
+MYSQL_DATABASE=cpaneluser_dbname
 ```
 
 If you only deploy the backend folder (not the whole monorepo), set `APP_ROOT` to that same backend path (or wherever your shared `data/` lives).

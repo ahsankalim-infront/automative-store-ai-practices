@@ -182,8 +182,8 @@ export function Header({ categories = [] }: { categories?: Category[] }) {
             </div>
           </div>
 
-          {/* Row 2 — main nav (laptop / desktop) */}
-          <div className="hidden lg:block border-t border-border/50 py-0.5 overflow-visible">
+          {/* Row 2 — main nav (laptop / desktop), centered */}
+          <div className="hidden lg:flex border-t border-border/50 py-0.5 overflow-visible justify-center">
             <MegaMenu categories={categories} />
           </div>
         </div>

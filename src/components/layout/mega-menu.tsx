@@ -163,7 +163,7 @@ export function MegaMenu({ categories = [] }: { categories?: Category[] }) {
 
   return (
     <>
-      <nav className="flex flex-nowrap items-center justify-start xl:justify-center gap-0 xl:gap-1 overflow-x-auto scrollbar-hide max-w-full py-0.5">
+      <nav className="flex flex-nowrap items-center justify-center gap-0.5 xl:gap-1 overflow-x-auto scrollbar-hide max-w-full py-0.5 mx-auto">
         {navItems.map((item) =>
           item.hasMega ? (
             <div key={item.label} ref={triggerRef} className="relative shrink-0">

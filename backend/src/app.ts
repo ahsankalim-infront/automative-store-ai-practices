@@ -67,12 +67,43 @@ export async function createApp() {
     res.status(404).json({ success: false, error: "File not found" });
   });
 
-  app.get("/health", (_req, res) => {
+  app.get("/health", async (_req, res) => {
+    const { getDataSource } = await import("./lib/data/config");
+    const { getJsonDataDir, getAppRoot, getBackendRoot } = await import("./paths");
+    const dataSource = getDataSource();
+    let mysqlOk: boolean | null = null;
+    let jsonProducts = 0;
+    let detail: string | undefined;
+
+    try {
+      if (dataSource === "mysql") {
+        const { testMysqlConnection } = await import("./lib/data/mysql/mysql-store");
+        mysqlOk = await testMysqlConnection();
+        if (!mysqlOk) detail = "MySQL ping failed — check MYSQL_HOST/USER/PASSWORD/DATABASE";
+      } else {
+        const { getStore } = await import("./lib/data/store");
+        const products = await getStore().read("products");
+        jsonProducts = products.length;
+        if (jsonProducts === 0) {
+          detail = `No products in ${getJsonDataDir()} — set APP_ROOT or seed MySQL`;
+        }
+      }
+    } catch (err) {
+      detail = err instanceof Error ? err.message : String(err);
+      if (dataSource === "mysql") mysqlOk = false;
+    }
+
     res.json({
       success: true,
       data: {
-        status: "ok",
-        dataSource: process.env.DATA_SOURCE || "json",
+        status: detail ? "degraded" : "ok",
+        dataSource,
+        mysqlOk,
+        jsonProducts: dataSource === "json" ? jsonProducts : undefined,
+        appRoot: getAppRoot(),
+        backendRoot: getBackendRoot(),
+        jsonDataDir: getJsonDataDir(),
+        detail,
         time: new Date().toISOString(),
       },
     });

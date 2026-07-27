@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import type { Category } from "@/types";
 
 const pillBase =
-  "shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-1 min-h-9 sm:min-h-0 text-[11px] sm:text-xs font-medium rounded-full border transition-all whitespace-nowrap";
+  "shrink-0 inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 min-h-9 sm:min-h-0 text-[10px] xs:text-[11px] sm:text-xs font-medium rounded-full border transition-all whitespace-nowrap";
 
 function pillClass(active: boolean) {
   return cn(
@@ -33,13 +33,21 @@ export function StoreCategoryBar({ categories }: { categories: Category[] }) {
 
   return (
     <div className="bg-gray-50/90 dark:bg-gray-900/90 border-y border-gray-200/80 dark:border-gray-800 sticky top-[var(--header-offset,3.5rem)] z-30 w-full min-w-0 backdrop-blur-sm">
-      <div className="max-w-screen-xl mx-auto px-3 sm:px-4 py-1 sm:py-1.5">
-        <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-hide -mx-0.5 px-0.5">
-          <Link href="/products" className={pillClass(allActive)}>
+      <div className="max-w-screen-xl mx-auto px-2 xs:px-3 sm:px-4 py-1 sm:py-1.5">
+        {/* Mobile: icon-first compact scroll · Laptop+: centered label pills */}
+        <div
+          className={cn(
+            "flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-hide",
+            "justify-start lg:justify-center",
+            "-mx-0.5 px-0.5 snap-x snap-mandatory scroll-px-2"
+          )}
+        >
+          <Link href="/products" className={cn(pillClass(allActive), "snap-start")}>
             <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/90 text-primary shadow-sm dark:bg-gray-900/50">
               <LayoutGrid className="h-3 w-3" aria-hidden />
             </span>
-            <span className="truncate">All Products</span>
+            <span className="sm:hidden truncate">All</span>
+            <span className="hidden sm:inline truncate">All Products</span>
           </Link>
 
           {sorted.map((cat) => {
@@ -48,7 +56,7 @@ export function StoreCategoryBar({ categories }: { categories: Category[] }) {
               <Link
                 key={cat.id}
                 href={`/products?category=${cat.slug}`}
-                className={pillClass(active)}
+                className={cn(pillClass(active), "snap-start")}
                 title={cat.name}
               >
                 <span
@@ -61,7 +69,9 @@ export function StoreCategoryBar({ categories }: { categories: Category[] }) {
                 >
                   <CategoryLucideIcon name={cat.icon} className="h-3 w-3" />
                 </span>
-                <span className="truncate max-w-[8.5rem] sm:max-w-none">{cat.name}</span>
+                <span className="truncate max-w-[5.5rem] xs:max-w-[7rem] sm:max-w-[9rem] md:max-w-none">
+                  {cat.name}
+                </span>
               </Link>
             );
           })}
@@ -70,6 +80,7 @@ export function StoreCategoryBar({ categories }: { categories: Category[] }) {
             href="/services/book"
             className={cn(
               pillBase,
+              "snap-start",
               bookServiceActive
                 ? "bg-primary/10 text-primary border-primary/25 dark:bg-primary/15"
                 : "bg-gray-50 text-gray-600 border-gray-200/90 hover:bg-gray-100 dark:bg-gray-800/55 dark:text-gray-300 dark:border-gray-700"
@@ -78,7 +89,8 @@ export function StoreCategoryBar({ categories }: { categories: Category[] }) {
             <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/90 text-primary shadow-sm dark:bg-gray-900/50">
               <Calendar className="h-3 w-3" aria-hidden />
             </span>
-            <span>Book Service</span>
+            <span className="xs:hidden truncate">Book</span>
+            <span className="hidden xs:inline truncate">Book Service</span>
           </Link>
         </div>
       </div>

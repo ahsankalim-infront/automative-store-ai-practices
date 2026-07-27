@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { APP_URL } from "@/lib/data/config";
+import { getAppUrl } from "@/lib/data/config";
 import { getSeoConfig } from "./config";
 import type { EntitySeo, SeoPageEntry, SeoPageKey } from "./types";
 
 function absUrl(path: string): string {
+  const APP_URL = getAppUrl();
   if (!path) return APP_URL;
   if (path.startsWith("http")) return path;
   return `${APP_URL.replace(/\/$/, "")}${path.startsWith("/") ? path : `/${path}`}`;
@@ -175,7 +176,7 @@ export async function buildRootMetadata(): Promise<Metadata> {
   const g = config.global;
 
   return {
-    metadataBase: new URL(APP_URL),
+    metadataBase: new URL(getAppUrl()),
     title: {
       default: g.siteTitle,
       template: g.titleTemplate,

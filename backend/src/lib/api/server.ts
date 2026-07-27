@@ -1,9 +1,9 @@
-import { APP_URL } from "@/lib/data/config";
+import { getAppUrl } from "@/lib/data/config";
 
 /** Server-side fetch helper — uses internal API routes */
 export async function serverFetch<T>(path: string, revalidate = 60): Promise<T | null> {
   try {
-    const res = await fetch(`${APP_URL}/api${path}`, {
+    const res = await fetch(`${getAppUrl()}/api${path}`, {
       next: { revalidate },
     });
     const json = await res.json();
