@@ -446,11 +446,12 @@ export function ProductsClient({ products, categories, brands, initialQuery }: P
           </AnimatePresence>
 
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-3 mb-5 flex-wrap">
+            <div className="flex flex-col gap-3 mb-5 sm:flex-row sm:items-center sm:flex-wrap sm:gap-3">
+              <div className="flex items-center gap-2 min-w-0">
               <button
                 type="button"
                 onClick={() => setFiltersOpen(true)}
-                className="lg:hidden flex items-center gap-2 px-4 py-2 border border-border rounded-xl text-sm font-medium hover:border-primary transition-colors"
+                className="lg:hidden flex items-center gap-2 px-3 sm:px-4 py-2 border border-border rounded-xl text-sm font-medium hover:border-primary transition-colors shrink-0"
               >
                 <SlidersHorizontal className="h-4 w-4" /> Filters
                 {activeFilters.length > 0 && (
@@ -459,11 +460,13 @@ export function ProductsClient({ products, categories, brands, initialQuery }: P
                   </span>
                 )}
               </button>
-              <div className="flex-1 text-sm text-gray-500">
+              <div className="flex-1 min-w-0 text-sm text-gray-500">
                 <span className="font-semibold text-foreground">{filtered.length}</span> products found
               </div>
+              </div>
 
-              <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
+              {activeFilters.length > 0 && (
+              <div className="flex items-center gap-2 flex-wrap">
                 {activeFilters.map((f) => (
                   <span
                     key={`${f.type}-${f.value}`}
@@ -476,15 +479,17 @@ export function ProductsClient({ products, categories, brands, initialQuery }: P
                   </span>
                 ))}
               </div>
+              )}
 
-              <div className="relative">
+              <div className="flex items-center gap-2 sm:ml-auto">
+              <div className="relative flex-1 sm:flex-none">
                 <select
                   value={sortBy}
                   onChange={(e) => {
                     setSortBy(e.target.value as SortOption);
                     setPage(1);
                   }}
-                  className="appearance-none pl-3 pr-8 py-2 border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary bg-card dark:text-white cursor-pointer"
+                  className="appearance-none w-full sm:w-auto pl-3 pr-8 py-2 border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary bg-card dark:text-white cursor-pointer"
                 >
                   {sortOptions.map((o) => (
                     <option key={o.value} value={o.value}>
@@ -495,7 +500,7 @@ export function ProductsClient({ products, categories, brands, initialQuery }: P
                 <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
               </div>
 
-              <div className="flex items-center border border-border rounded-xl overflow-hidden">
+              <div className="flex items-center border border-border rounded-xl overflow-hidden shrink-0">
                 <button
                   type="button"
                   onClick={() => setView("grid")}
@@ -510,6 +515,7 @@ export function ProductsClient({ products, categories, brands, initialQuery }: P
                 >
                   <List className="h-4 w-4" />
                 </button>
+              </div>
               </div>
             </div>
 

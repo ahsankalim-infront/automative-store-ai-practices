@@ -15,7 +15,7 @@ export function WhyChooseUs() {
   return (
     <section className="py-5 bg-card border-b border-border shadow-sm">
       <div className="max-w-screen-xl mx-auto px-4">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y sm:divide-y-0 divide-border/60">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-border/60 rounded-xl overflow-hidden">
           {features.map((f, i) => {
             const FeatureIcon = f.icon;
             return (
@@ -25,7 +25,7 @@ export function WhyChooseUs() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05 }}
-              className="flex flex-col items-center text-center p-4 sm:p-5 hover:bg-surface transition-colors group"
+              className="flex flex-col items-center text-center p-3.5 sm:p-5 bg-card hover:bg-surface transition-colors group"
             >
               <div className={`h-11 w-11 rounded-2xl ${f.bg} flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform duration-300`}>
                 <FeatureIcon className={`h-5 w-5 ${f.color}`} />

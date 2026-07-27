@@ -19,14 +19,14 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <div className={cn(
-      "flex items-end justify-between mb-8 gap-4",
-      centered && "flex-col items-center text-center",
+      "flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-6 sm:mb-8",
+      centered && "items-center text-center sm:flex-col",
       className
     )}>
-      <div className={centered ? "flex flex-col items-center" : ""}>
+      <div className={cn("min-w-0", centered && "flex flex-col items-center")}>
         {badge && (
           <span className={cn(
-            "inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] mb-3",
+            "inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] mb-2 sm:mb-3",
             dark ? "text-primary" : "text-primary"
           )}>
             <span className="h-px w-6 bg-primary/60" />
@@ -35,14 +35,14 @@ export function SectionHeader({
           </span>
         )}
         <h2 className={cn(
-          "text-2xl sm:text-3xl md:text-4xl font-black leading-tight tracking-tight",
+          "text-xl xs:text-2xl sm:text-3xl md:text-4xl font-black leading-tight tracking-tight",
           dark ? "text-white" : "text-foreground"
         )}>
           {title}
         </h2>
         {subtitle && (
           <p className={cn(
-            "mt-2.5 text-sm md:text-base max-w-xl leading-relaxed",
+            "mt-2 text-sm md:text-base max-w-xl leading-relaxed",
             dark ? "text-gray-400" : "text-gray-500 dark:text-gray-400",
             centered && "mx-auto"
           )}>
@@ -54,8 +54,8 @@ export function SectionHeader({
         <Link
           href={viewAllHref}
           className={cn(
-            "inline-flex items-center gap-1.5 text-sm font-semibold transition-all duration-200 shrink-0",
-            "px-4 py-2 rounded-full border border-border hover:border-primary hover:text-primary hover:gap-2.5",
+            "inline-flex items-center gap-1.5 text-sm font-semibold transition-all duration-200 shrink-0 self-start sm:self-auto",
+            "px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-border hover:border-primary hover:text-primary hover:gap-2.5",
             dark ? "border-white/20 text-white hover:bg-white/5" : "text-primary bg-primary/5 hover:bg-primary/10"
           )}
         >

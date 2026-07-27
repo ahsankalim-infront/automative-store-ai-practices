@@ -52,7 +52,7 @@ export default function DashboardPage() {
               {user?.phone ? ` · ${user.phone}` : ""}
             </p>
           </div>
-          <div className="grid grid-cols-4 gap-2 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4">
             {stats.map((s) => (
               <Link key={s.label} href={s.href} className="text-center rounded-xl bg-white/5 hover:bg-white/10 px-2 py-2 transition-colors">
                 <p className="text-lg sm:text-2xl font-black text-primary">{s.value}</p>

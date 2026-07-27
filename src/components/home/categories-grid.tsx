@@ -300,7 +300,7 @@ export function CategoriesGrid({ categories }: { categories: Category[] }) {
           subtitle="Car top covers, floor matting, custom seat covers and more"
           viewAllHref="/products"
         />
-        <div className="grid grid-cols-3 xs:grid-cols-4 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2 xs:gap-2.5 sm:gap-3 md:gap-4">
+        <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-2.5 sm:gap-3 md:gap-4">
           {categories.map((cat, i) => {
             const config = categoryConfig[cat.slug];
             const usePhoto = SIGNATURE_SLUG_SET.has(cat.slug) && cat.image;
@@ -345,7 +345,7 @@ export function CategoriesGrid({ categories }: { categories: Category[] }) {
 
                   {/* Label */}
                   <span
-                    className="text-[10px] sm:text-xs font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-tight"
+                    className="text-[11px] sm:text-xs font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-tight"
                   >
                     {cat.name}
                   </span>

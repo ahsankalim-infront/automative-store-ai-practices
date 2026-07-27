@@ -66,13 +66,13 @@ export function Header({ categories = [] }: { categories?: Category[] }) {
       >
         <div className="max-w-screen-xl mx-auto px-3 sm:px-4 overflow-visible">
           {/* Row 1 — logo + search + actions (always one row on laptop+) */}
-          <div className="flex flex-nowrap items-center gap-2 sm:gap-3 md:gap-4 h-14 sm:h-16 min-w-0 overflow-visible">
-            <Link href="/" className="shrink-0 min-w-0 max-w-[42%] xs:max-w-[48%] md:max-w-none lg:max-w-[11rem] xl:max-w-none">
+          <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2 lg:gap-3 h-14 sm:h-16 min-w-0 overflow-visible">
+            <Link href="/" className="shrink-0 min-w-0 max-w-[min(58%,12rem)] sm:max-w-[14rem] lg:max-w-[11rem] xl:max-w-none">
               <BrandLogo
                 size="md"
                 priority
-                className="max-w-[min(100%,11rem)] sm:max-w-none"
-                textClassName="[&_p:last-child]:hidden sm:[&_p:last-child]:block lg:[&_p:last-child]:hidden xl:[&_p:last-child]:block"
+                className="max-w-full"
+                textClassName="[&_p:last-child]:hidden xl:[&_p:last-child]:block"
               />
             </Link>
 

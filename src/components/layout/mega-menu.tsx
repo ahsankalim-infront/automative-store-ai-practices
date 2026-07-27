@@ -26,7 +26,7 @@ const megaColumns = [
 ];
 
 const navLinkClass =
-  "px-2 xl:px-3 py-1.5 xl:py-2 text-[13px] xl:text-sm font-medium rounded-lg text-foreground hover:text-primary hover:bg-primary/5 transition-all duration-200 whitespace-nowrap";
+  "px-1.5 lg:px-2 xl:px-3 py-1.5 xl:py-2 text-[12px] lg:text-[13px] xl:text-sm font-medium rounded-lg text-foreground hover:text-primary hover:bg-primary/5 transition-all duration-200 whitespace-nowrap";
 
 function MegaDropdownPanel({
   categories,
@@ -163,7 +163,7 @@ export function MegaMenu({ categories = [] }: { categories?: Category[] }) {
 
   return (
     <>
-      <nav className="flex flex-nowrap items-center justify-center gap-0.5 xl:gap-1 overflow-visible">
+      <nav className="flex flex-nowrap items-center justify-start xl:justify-center gap-0 xl:gap-1 overflow-x-auto scrollbar-hide max-w-full py-0.5">
         {navItems.map((item) =>
           item.hasMega ? (
             <div key={item.label} ref={triggerRef} className="relative shrink-0">
@@ -172,13 +172,13 @@ export function MegaMenu({ categories = [] }: { categories?: Category[] }) {
                 onMouseEnter={handleOpen}
                 onMouseLeave={scheduleClose}
                 className={cn(
-                  "flex items-center gap-1 rounded-lg transition-colors duration-200",
+                  "flex items-center gap-0.5 xl:gap-1 rounded-lg transition-colors duration-200",
                   navLinkClass,
                   open && "text-primary bg-primary/5"
                 )}
               >
                 {item.label}
-                <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-200", open && "rotate-180")} />
+                <ChevronDown className={cn("h-3 w-3 xl:h-3.5 xl:w-3.5 transition-transform duration-200", open && "rotate-180")} />
               </button>
             </div>
           ) : (

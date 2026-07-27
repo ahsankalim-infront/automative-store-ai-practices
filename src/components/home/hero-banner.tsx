@@ -87,7 +87,7 @@ export function HeroBanner({ slides: slideData }: { slides: HeroSlide[] }) {
   const isFirstSlide = current === 0;
 
   return (
-    <section className="relative isolate overflow-hidden bg-black w-full min-w-0 h-[268px] xs:h-[284px] sm:h-[320px] md:h-auto md:min-h-[640px]">
+    <section className="relative isolate overflow-hidden bg-black w-full min-w-0 h-[240px] xs:h-[268px] sm:h-[300px] md:h-auto md:min-h-[480px] lg:min-h-[560px] xl:min-h-[640px]">
       <AnimatePresence mode="wait">
         <motion.div
           key={slide.id}

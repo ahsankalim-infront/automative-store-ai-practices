@@ -81,7 +81,7 @@ export function FlashSale({ saleProducts }: { saleProducts: Product[] }) {
         </div>
 
         {/* Products */}
-        <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 items-stretch">
+        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-5 items-stretch">
           {saleProducts.map((product, i) => (
             <motion.div
               key={product.id}

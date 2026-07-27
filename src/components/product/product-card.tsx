@@ -280,26 +280,35 @@ export function ProductCard({ product, view = "grid", onQuickView }: ProductCard
             )}
           </div>
 
-          {/* Action buttons row */}
+          {/* Action buttons — single primary on narrow phones, dual from sm+ */}
           <div className="flex gap-1.5">
-            {/* Add to Cart */}
             <button
               onClick={handleAddToCart}
               disabled={!product.inStock}
-              className="flex-1 flex items-center justify-center gap-1 h-7 sm:h-8 rounded-lg border border-primary text-primary text-[10px] sm:text-xs font-semibold hover:bg-primary hover:text-white transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
+              aria-label="Add to cart"
+              className="hidden sm:flex flex-1 items-center justify-center gap-1 h-8 rounded-lg border border-primary text-primary text-xs font-semibold hover:bg-primary hover:text-white transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              <ShoppingCart className="h-3 w-3 shrink-0" />
+              <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
               <span>Add</span>
             </button>
 
-            {/* Buy Now */}
             <button
               onClick={handleBuyNow}
               disabled={!product.inStock}
-              className="flex-1 flex items-center justify-center gap-1 h-7 sm:h-8 rounded-lg bg-primary text-white text-[10px] sm:text-xs font-bold hover:bg-primary-dark transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm"
+              className="flex-1 flex items-center justify-center gap-1 h-8 sm:h-8 rounded-lg bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm min-h-[2rem]"
             >
-              <BuyIcon className="h-3 w-3 shrink-0" />
-              <span>Buy</span>
+              <BuyIcon className="h-3.5 w-3.5 shrink-0" />
+              <span className="sm:hidden">Buy Now</span>
+              <span className="hidden sm:inline">Buy</span>
+            </button>
+
+            <button
+              onClick={handleAddToCart}
+              disabled={!product.inStock}
+              aria-label="Add to cart"
+              className="sm:hidden h-8 w-8 shrink-0 flex items-center justify-center rounded-lg border border-primary text-primary disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <ShoppingCart className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>

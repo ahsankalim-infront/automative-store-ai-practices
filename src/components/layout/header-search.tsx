@@ -91,7 +91,7 @@ export function HeaderSearchProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
-    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    const isMobile = window.matchMedia("(max-width: 1023px)").matches;
     if (isMobile) document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = prev;
@@ -267,7 +267,7 @@ function SearchResultsDropdown() {
   useEffect(() => setMounted(true), []);
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia("(min-width: 1024px)");
     const sync = () => setIsDesktop(mq.matches);
     sync();
     mq.addEventListener("change", sync);
@@ -335,7 +335,7 @@ export function HeaderSearchDesktop() {
     <div
       ref={desktopRef}
       data-header-search
-      className="hidden md:block relative min-w-0 flex-1 max-w-xs lg:max-w-none lg:mx-3 xl:mx-4"
+      className="hidden lg:block relative min-w-0 flex-1 max-w-md xl:max-w-xl lg:mx-3 xl:mx-4"
     >
       <form
         onSubmit={(e) => {
@@ -372,7 +372,7 @@ export function HeaderSearchMobileToggle() {
       type="button"
       data-header-search
       onClick={() => setOpen(!open)}
-      className="md:hidden h-10 w-10 rounded-xl flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-surface transition-colors shrink-0"
+      className="lg:hidden h-9 w-9 sm:h-10 sm:w-10 rounded-xl flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-surface transition-colors shrink-0"
       aria-label={open ? "Close search" : "Open search"}
       aria-expanded={open}
     >
@@ -394,7 +394,7 @@ export function HeaderSearchMobilePanel() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="md:hidden fixed inset-0 z-[45] bg-black/40"
+            className="lg:hidden fixed inset-0 z-[45] bg-black/40"
             onClick={closeSearch}
           />
           <motion.div
@@ -404,7 +404,7 @@ export function HeaderSearchMobilePanel() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden relative z-[46] border-t border-border bg-white dark:bg-gray-950 shadow-lg"
+            className="lg:hidden relative z-[46] border-t border-border bg-white dark:bg-gray-950 shadow-lg"
           >
             <div className="px-3 py-3 sm:px-4 max-w-screen-xl mx-auto">
               <form

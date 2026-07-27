@@ -412,7 +412,7 @@ export default function TermsPage() {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-6 right-6 z-50 h-11 w-11 rounded-full bg-primary shadow-xl flex items-center justify-center text-white hover:bg-primary-dark transition-colors"
+          className="fixed z-50 h-11 w-11 rounded-full bg-primary shadow-xl flex items-center justify-center text-white hover:bg-primary-dark transition-colors bottom-[calc(9.5rem+env(safe-area-inset-bottom,0px))] right-4 lg:bottom-6 lg:right-24"
         >
           <ArrowUp className="h-5 w-5" />
         </motion.button>

@@ -19,7 +19,7 @@ export default function ServicesPage() {
           <span className="inline-flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider mb-4">
             <Shield className="h-4 w-4" /> Professional Services
           </span>
-          <h1 className="text-4xl md:text-5xl font-black text-white mb-4">Car Care Services</h1>
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-white mb-3 sm:mb-4">Car Care Services</h1>
           <p className="text-gray-400 max-w-xl mx-auto text-base mb-8">
             Professional PPF, detailing, ceramic coating, window tinting, and installation services. 18+ branches across Pakistan.
           </p>
@@ -32,7 +32,7 @@ export default function ServicesPage() {
       {/* Services Grid */}
       <section className="py-16">
         <div className="max-w-screen-xl mx-auto px-4">
-          <h2 className="text-3xl font-black text-foreground text-center mb-10">Our Services</h2>
+          <h2 className="text-2xl sm:text-3xl font-black text-foreground text-center mb-8 sm:mb-10">Our Services</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map(service => (
               <div key={service.id} id={service.slug}
@@ -77,7 +77,7 @@ export default function ServicesPage() {
       {/* Why Choose Us */}
       <section className="py-16 bg-gray-50 dark:bg-gray-900">
         <div className="max-w-screen-xl mx-auto px-4">
-          <h2 className="text-3xl font-black text-foreground text-center mb-10">Why Choose {brand.name} Services?</h2>
+          <h2 className="text-2xl sm:text-3xl font-black text-foreground text-center mb-8 sm:mb-10">Why Choose {brand.name} Services?</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
               { value: "18+", label: "Dustfree Studios" },
@@ -86,7 +86,7 @@ export default function ServicesPage() {
               { value: "4.8★", label: "Service Rating" },
             ].map(stat => (
               <div key={stat.label} className="bg-card rounded-2xl p-6 border border-border">
-                <p className="text-3xl font-black text-primary mb-2">{stat.value}</p>
+                <p className="text-2xl sm:text-3xl font-black text-primary mb-2">{stat.value}</p>
                 <p className="text-sm text-gray-500">{stat.label}</p>
               </div>
             ))}

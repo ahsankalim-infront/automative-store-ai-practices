@@ -73,7 +73,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-background">
       {/* Mobile top bar */}
-      <div className="lg:hidden sticky top-16 z-30 bg-white/95 dark:bg-gray-950/95 backdrop-blur border-b border-border">
+      <div className="lg:hidden sticky top-[var(--header-offset,4rem)] z-30 bg-white/95 dark:bg-gray-950/95 backdrop-blur border-b border-border">
         <div className="flex items-center gap-2 px-4 py-3">
           <button
             type="button"

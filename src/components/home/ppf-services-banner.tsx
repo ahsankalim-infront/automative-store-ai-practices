@@ -90,7 +90,7 @@ export function PPFServicesBanner() {
                 transition={{ delay: i * 0.12, duration: 0.5 }}
                 className="group"
               >
-                <div className="relative h-[420px] sm:h-[460px] rounded-3xl overflow-hidden border border-white/10 hover:border-white/25 shadow-2xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-1">
+                <div className="relative h-[300px] xs:h-[340px] sm:h-[420px] md:h-[460px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 hover:border-white/25 shadow-2xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-1">
                   {/* Image */}
                   <Image
                     src={svc.image}

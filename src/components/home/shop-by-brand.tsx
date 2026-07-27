@@ -16,7 +16,7 @@ export function ShopByBrand({ brands }: { brands: Brand[] }) {
           subtitle="Genuine products from world-class automotive brands"
           viewAllHref="/products"
         />
-        <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-5 lg:grid-cols-10 gap-3">
+        <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 2xl:grid-cols-10 gap-2.5 sm:gap-3">
           {brands.map((brand, i) => (
             <motion.div
               key={brand.id}
@@ -27,7 +27,7 @@ export function ShopByBrand({ brands }: { brands: Brand[] }) {
             >
               <Link
                 href={`/products?brand=${brand.slug}`}
-                className="group flex flex-col items-center gap-2 p-3 rounded-xl border border-border bg-background hover:border-primary/40 hover:shadow-md transition-all duration-300"
+                className="group flex flex-col items-center gap-2 p-3 sm:p-3.5 rounded-xl border border-border bg-background hover:border-primary/40 hover:shadow-md transition-all duration-300 min-w-0"
               >
                 <div className="relative h-10 w-full">
                   <Image
@@ -38,7 +38,7 @@ export function ShopByBrand({ brands }: { brands: Brand[] }) {
                     sizes="80px"
                   />
                 </div>
-                <span className="text-[10px] font-semibold text-gray-500 group-hover:text-primary transition-colors truncate w-full text-center">
+                <span className="text-[11px] sm:text-xs font-semibold text-gray-500 group-hover:text-primary transition-colors truncate w-full text-center">
                   {brand.name}
                 </span>
               </Link>

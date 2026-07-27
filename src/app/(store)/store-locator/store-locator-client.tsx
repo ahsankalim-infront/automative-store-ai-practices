@@ -21,7 +21,7 @@ export default function StoreLocatorPage() {
       <div className="max-w-screen-xl mx-auto px-4 py-8">
         <Breadcrumb items={[{ label: "Store Locator" }]} className="mb-6" />
         <div className="text-center mb-10">
-          <h1 className="text-4xl font-black text-foreground mb-3">Find a Store</h1>
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-foreground mb-3">Find a Store</h1>
           <p className="text-gray-500">18+ branches across Pakistan. Visit us for expert advice, installation, and services.</p>
         </div>
 
