@@ -36,12 +36,28 @@ export function buildRemotePatterns(): ImageRemotePattern[] {
   patterns.push({ protocol: "http", hostname: "placehold.co" });
 
   // Same-origin absolute URLs in dev (e.g. http://localhost:3000/uploads/...)
+  // and Express backend upload host (http://localhost:4000/uploads/...)
   for (const hostname of ["localhost", "127.0.0.1"]) {
     patterns.push({
       protocol: "http",
       hostname,
       pathname: "/**",
     });
+  }
+
+  const backendUrl = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL;
+  if (backendUrl) {
+    try {
+      const { protocol, hostname, port } = new URL(backendUrl);
+      patterns.push({
+        protocol: protocol.replace(":", "") as "http" | "https",
+        hostname,
+        ...(port ? { port } : {}),
+        pathname: "/uploads/**",
+      });
+    } catch {
+      // ignore invalid BACKEND_URL
+    }
   }
 
   const appUrl = process.env.NEXT_PUBLIC_APP_URL;

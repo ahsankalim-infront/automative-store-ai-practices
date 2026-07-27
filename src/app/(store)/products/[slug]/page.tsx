@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProductDetailClient from "./product-detail-client";
-import { getProductBySlug, getProducts, getReviews } from "@/lib/data/repositories";
+import { getProductBySlug, getProducts, getReviews } from "@/lib/api/server";
 import { buildPageMetadata, buildProductMetadata } from "@/lib/seo/metadata";
 
 type Props = { params: Promise<{ slug: string }> };

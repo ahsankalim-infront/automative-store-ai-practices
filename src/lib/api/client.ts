@@ -3,6 +3,10 @@
 import type { User } from "@/types";
 import { clearAuthStorage } from "@/lib/auth/session";
 
+/**
+ * Browser calls Next `/api/*`, which proxies to the Express backend.
+ * Keep same-origin so auth cookies work for store + dashboard.
+ */
 const BASE = "/api";
 
 export interface ApiResponse<T> {
@@ -29,14 +33,29 @@ class ApiClient {
   ): Promise<ApiResponse<T>> {
     const token = this.getToken();
     const headers: Record<string, string> = {
-      "Content-Type": "application/json",
       ...(options.headers as Record<string, string>),
     };
+    // Only set JSON content-type when there is a body and caller didn't set one
+    // (FormData uploads must omit Content-Type so the boundary is set by the browser).
+    const isFormData = typeof FormData !== "undefined" && options.body instanceof FormData;
+    if (!isFormData && options.body != null && !headers["Content-Type"] && !headers["content-type"]) {
+      headers["Content-Type"] = "application/json";
+    }
     if (token) headers.Authorization = `Bearer ${token}`;
 
-    const res = await fetch(`${BASE}${path}`, { ...options, headers, credentials: "include" });
-    const json = (await res.json()) as ApiResponse<T>;
-    return json;
+    try {
+      const res = await fetch(`${BASE}${path}`, {
+        ...options,
+        headers,
+        credentials: "include",
+      });
+      const json = (await res.json()) as ApiResponse<T>;
+      return json;
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Network or invalid JSON response";
+      return { success: false, error: message };
+    }
   }
 
   get<T>(path: string) {
@@ -401,17 +420,12 @@ class ApiClient {
   }
 
   async adminUploadFile(formData: FormData) {
-    const token = this.getToken();
-    const headers: Record<string, string> = {};
-    if (token) headers.Authorization = `Bearer ${token}`;
-
-    const res = await fetch(`${BASE}/admin/files`, {
+    // Goes through Next `/api` proxy → Express `/api/admin/files`
+    // Saved on backend/public/uploads
+    return this.request<import("@/types").UploadedFile>("/admin/files", {
       method: "POST",
       body: formData,
-      headers,
-      credentials: "include",
     });
-    return (await res.json()) as ApiResponse<import("@/types").UploadedFile>;
   }
 
   adminDeleteFile(id: string) {

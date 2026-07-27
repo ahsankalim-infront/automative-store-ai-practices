@@ -357,8 +357,8 @@ export default function AdminMediaPage() {
           <div className="rounded-2xl bg-surface p-4 text-sm text-muted-foreground space-y-3">
             <p className="font-semibold text-foreground">How it works</p>
             <ul className="list-disc list-inside space-y-1 text-xs leading-relaxed">
-              <li>Files are saved under <strong>public/uploads/</strong> in your project.</li>
-              <li>Each upload gets a public URL like <code>/uploads/product-abc123.webp</code>.</li>
+              <li>Files are saved on the API server under <strong>backend/public/uploads/</strong>.</li>
+              <li>Each upload gets a public URL like <code>/uploads/product-abc123.webp</code> (proxied from the backend).</li>
               <li>Use the copy button to paste URLs into product images, banners, or blog posts.</li>
               <li>Enable resize to compress images and set max dimensions before saving.</li>
               <li>Resized images are converted to WebP for smaller file sizes.</li>

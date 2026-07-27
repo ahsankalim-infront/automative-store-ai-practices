@@ -1,16 +1,19 @@
-import { unstable_cache } from "next/cache";
-import { getStoreSettings } from "@/lib/data/repositories";
-import { DEFAULT_BRAND, storeSettingsToBrand } from "./config";
-import { expireTag } from "@/lib/cache/revalidate";
+import { cache } from "react";
+import { backendFetch } from "@/lib/api/backend";
+import { DEFAULT_BRAND } from "./config";
+import type { BrandConfig } from "./types";
 
-export const getBrandConfig = unstable_cache(
-  async () => storeSettingsToBrand(await getStoreSettings()),
-  ["store-brand-config"],
-  { revalidate: 60, tags: ["store-settings"] }
-);
+/** Brand / store settings — loaded from Express `/api/brand`. */
+export const getBrandConfig = cache(async (): Promise<BrandConfig> => {
+  try {
+    return await backendFetch<BrandConfig>("/brand", { tags: ["store-settings"] });
+  } catch {
+    return DEFAULT_BRAND;
+  }
+});
 
 export function revalidateStoreSettings(): void {
-  expireTag("store-settings");
+  // Next cache tags are cleared via /api/admin/cache
 }
 
 export { DEFAULT_BRAND as BRAND };

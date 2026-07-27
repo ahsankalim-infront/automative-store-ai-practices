@@ -18,16 +18,23 @@ export async function POST(request: Request) {
     const form = await request.formData();
     const file = form.get("file");
 
-    if (!(file instanceof File) || file.size === 0) {
+    // Node FormData may yield File or Blob; accept both.
+    if (!(file instanceof Blob) || file.size === 0) {
       return fail("No file provided", 400);
     }
+    const uploadable = {
+      name: file instanceof File && file.name ? file.name : "upload.bin",
+      type: file.type || "application/octet-stream",
+      size: file.size,
+      arrayBuffer: () => file.arrayBuffer(),
+    };
 
     const resize = form.get("resize") === "true";
     const maxWidth = Number(form.get("maxWidth")) || undefined;
     const maxHeight = Number(form.get("maxHeight")) || undefined;
     const quality = Number(form.get("quality")) || undefined;
 
-    const record = await uploadFile(file, {
+    const record = await uploadFile(uploadable, {
       resize,
       maxWidth: maxWidth && maxWidth > 0 ? maxWidth : undefined,
       maxHeight: maxHeight && maxHeight > 0 ? maxHeight : undefined,

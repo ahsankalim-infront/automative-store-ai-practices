@@ -1,15 +1,28 @@
-import { ok, fail, requireAdmin } from "@/lib/api/helpers";
+import { ok, fail, unauthorized, forbidden, getAuthUser } from "@/lib/api/helpers";
+import { ADMIN_ROLES } from "@/lib/data/config";
 import {
   CACHE_GROUPS,
   clearAllApplicationCache,
   clearCacheGroup,
   type CacheGroupId,
 } from "@/lib/cache/admin-cache";
-import { logActivityFromRequest } from "@/lib/activity-log/service";
-import { actorFromJwt } from "@/lib/activity-log/request";
+import type { UserRole } from "@/types";
+
+/**
+ * Cache clear stays on Next.js (revalidateTag / revalidatePath).
+ * Auth is JWT-only — no database access from the Next process.
+ */
+async function requirePortalAdmin(request: Request) {
+  const user = await getAuthUser(request);
+  if (!user) return unauthorized();
+  if (!(ADMIN_ROLES as readonly UserRole[]).includes(user.role)) {
+    return forbidden();
+  }
+  return user;
+}
 
 export async function GET(request: Request) {
-  const auth = await requireAdmin(request);
+  const auth = await requirePortalAdmin(request);
   if (auth instanceof Response) return auth;
 
   return ok(
@@ -27,7 +40,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const auth = await requireAdmin(request);
+  const auth = await requirePortalAdmin(request);
   if (auth instanceof Response) return auth;
 
   try {
@@ -38,15 +51,6 @@ export async function POST(request: Request) {
 
     if (scope === "all") {
       const result = clearAllApplicationCache();
-      await logActivityFromRequest(request, {
-        action: "cache.clear_all",
-        category: "admin",
-        status: "success",
-        message: `Cleared all application cache (${result.tags.length} tags)`,
-        ...actorFromJwt(auth),
-        entityType: "cache",
-        metadata: { tags: result.tags, paths: result.paths },
-      });
       return ok(
         {
           scope: "all" as const,
@@ -64,17 +68,6 @@ export async function POST(request: Request) {
     }
 
     const result = clearCacheGroup(scope as CacheGroupId);
-    await logActivityFromRequest(request, {
-      action: "cache.clear_group",
-      category: "admin",
-      status: "success",
-      message: `Cleared cache group: ${result.groupId}`,
-      ...actorFromJwt(auth),
-      entityType: "cache",
-      entityId: result.groupId,
-      metadata: { tags: result.tags },
-    });
-
     return ok(
       {
         scope: result.groupId,
@@ -84,14 +77,6 @@ export async function POST(request: Request) {
       0
     );
   } catch (e) {
-    await logActivityFromRequest(request, {
-      action: "cache.clear",
-      category: "admin",
-      status: "failure",
-      message: e instanceof Error ? e.message : "Cache clear failed",
-      ...actorFromJwt(auth),
-      entityType: "cache",
-    });
     return fail(e instanceof Error ? e.message : "Cache clear failed", 400);
   }
 }

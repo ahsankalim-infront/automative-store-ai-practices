@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { APP_URL } from "@/lib/data/config";
 import { getSeoConfig } from "@/lib/seo/config";
-import { getProducts, getBlogPosts, getCategories } from "@/lib/data/repositories";
+import { getProducts, getBlogPosts, getCategories } from "@/lib/api/server";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [config, products, blogs, categories] = await Promise.all([

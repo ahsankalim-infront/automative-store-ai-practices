@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "id": "c5cc5792-daaa-4632-8e0a-4a384fc8bb26",
+    "email": "audit-1785134183626@example.com",
+    "subscribedAt": "2026-07-27T06:36:23.627Z"
+  },
+  {
+    "id": "3485c90e-f415-42f0-b62b-20f54fd734a2",
+    "email": "audit-1785134212089@example.com",
+    "subscribedAt": "2026-07-27T06:36:52.091Z"
+  },
+  {
+    "id": "1a904676-cc6f-4259-b738-83bd9dc1f33a",
+    "email": "audit-1785134630872@example.com",
+    "subscribedAt": "2026-07-27T06:43:50.876Z"
+  }
+]

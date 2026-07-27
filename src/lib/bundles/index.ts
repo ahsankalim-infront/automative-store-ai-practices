@@ -1,14 +1,20 @@
-import { getBundleOffers } from "@/lib/data/repositories";
-import { getBundleOffersSection } from "@/lib/bundles/config";
+import { backendFetch } from "@/lib/api/backend";
+import { DEFAULT_BUNDLE_OFFERS_SECTION } from "./defaults";
 import type { BundleOffer, BundleOffersSectionConfig } from "@/types";
 
 export async function getHomeBundleOffersData(): Promise<{
   section: BundleOffersSectionConfig;
   offers: BundleOffer[];
 }> {
-  const [section, offers] = await Promise.all([getBundleOffersSection(), getBundleOffers()]);
-  if (!section.isEnabled) {
-    return { section, offers: [] };
+  try {
+    return await backendFetch<{ section: BundleOffersSectionConfig; offers: BundleOffer[] }>(
+      "/bundle-offers",
+      { tags: ["bundle-offers", "bundle-offers-section"] }
+    );
+  } catch {
+    return { section: DEFAULT_BUNDLE_OFFERS_SECTION, offers: [] };
   }
-  return { section, offers };
 }
+
+export { getBundleOffersSection } from "./config";
+export { DEFAULT_BUNDLE_OFFERS_SECTION } from "./defaults";

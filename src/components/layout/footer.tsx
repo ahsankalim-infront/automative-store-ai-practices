@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Phone, Mail, MapPin, MessageCircle, ArrowRight, Truck, RotateCcw, CreditCard, Headphones, Share2, Heart, Video, Play } from "lucide-react";
 import { BrandLogo } from "@/components/brand/logo";
 import { getBrandConfig } from "@/lib/brand/get-brand-config";
-import { getCategories } from "@/lib/data/repositories";
+import { getCategories } from "@/lib/api/server";
 import { formatPhoneDisplay, phoneTelHref, whatsappHref } from "@/lib/brand/config";
 
 const footerLinks = {
