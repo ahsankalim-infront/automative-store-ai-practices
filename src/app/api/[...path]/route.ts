@@ -66,7 +66,18 @@ async function proxy(request: Request, ctx: RouteCtx): Promise<Response> {
   const { path } = await ctx.params;
   const segments = path || [];
   const incoming = new URL(request.url);
-  const targetUrl = `${getBackendUrl()}/api/${segments.join("/")}${incoming.search}`;
+  // Prefer https when host is production API — http often 301s and breaks POST with redirect:manual
+  let backendBase = getBackendUrl();
+  try {
+    const u = new URL(backendBase);
+    if (u.protocol === "http:" && /shahzadposhishhouse\.com$/i.test(u.hostname)) {
+      u.protocol = "https:";
+      backendBase = u.toString().replace(/\/$/, "");
+    }
+  } catch {
+    // keep as-is
+  }
+  const targetUrl = `${backendBase}/api/${segments.join("/")}${incoming.search}`;
 
   const headers = new Headers();
   request.headers.forEach((value, key) => {
@@ -76,6 +87,7 @@ async function proxy(request: Request, ctx: RouteCtx): Promise<Response> {
   });
 
   const method = request.method.toUpperCase();
+  // Follow redirects for non-auth GETs; auth POSTs use https base so they should not 301
   const init: RequestInit = { method, headers, redirect: "manual" };
 
   if (method !== "GET" && method !== "HEAD") {

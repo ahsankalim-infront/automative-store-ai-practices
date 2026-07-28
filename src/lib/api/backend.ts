@@ -1,10 +1,23 @@
 /** Express backend base URL (server-side and optional public). */
 export function getBackendUrl(): string {
-  return (
+  let url = (
     process.env.BACKEND_URL ||
     process.env.NEXT_PUBLIC_BACKEND_URL ||
     "http://localhost:4000"
   ).replace(/\/$/, "");
+
+  // Production API forces HTTPS — plain http returns 301 and breaks POST login via the proxy
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === "http:" && /shahzadposhishhouse\.com$/i.test(parsed.hostname)) {
+      parsed.protocol = "https:";
+      url = parsed.toString().replace(/\/$/, "");
+    }
+  } catch {
+    // keep original
+  }
+
+  return url;
 }
 
 export interface BackendApiResponse<T> {
