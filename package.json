@@ -8,6 +8,7 @@
     "dev:web": "next dev",
     "audit:api": "npm run audit:api --prefix backend",
     "build": "next build",
+    "build:production": "next build",
     "build:backend": "npm run build --prefix backend",
     "start": "node server.js",
     "start:next": "next start",
