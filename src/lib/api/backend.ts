@@ -1,9 +1,11 @@
 /** Express backend base URL (server-side and optional public). */
+import { DEFAULT_BACKEND_URL } from "./constants";
+
 export function getBackendUrl(): string {
   let url = (
     process.env.BACKEND_URL ||
     process.env.NEXT_PUBLIC_BACKEND_URL ||
-    "http://localhost:4000"
+    DEFAULT_BACKEND_URL
   ).replace(/\/$/, "");
 
   // Production API forces HTTPS — plain http returns 301 and breaks POST login via the proxy
