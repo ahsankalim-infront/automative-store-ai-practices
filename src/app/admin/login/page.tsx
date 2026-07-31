@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Mail, Lock, Shield } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import { BrandLogo } from "@/components/brand/logo";
 import { useAuthStore } from "@/store/auth-store";
 
 export default function AdminLoginPage() {
+  const router = useRouter();
   const adminLogin = useAuthStore((s) => s.adminLogin);
   const isLoading = useAuthStore((s) => s.isLoading);
   const [email, setEmail] = useState("");
@@ -22,8 +24,7 @@ export default function AdminLoginPage() {
     const result = await adminLogin(email, password);
     if (result.ok) {
       toast.success("Welcome, Admin!");
-      // Hard navigation so middleware sees the auth_token cookie set by the API proxy
-      window.location.assign("/admin");
+      router.replace("/admin");
     } else {
       toast.error(result.error || "Login failed");
     }

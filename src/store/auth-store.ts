@@ -4,7 +4,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { User } from "@/types";
 import { api } from "@/lib/api/client";
-import { clearAuthStorage } from "@/lib/auth/session";
+import { clearAuthStorage, persistAuthSession } from "@/lib/auth/session";
 
 interface LogoutOptions {
   /** Where to redirect after logout. Pass `null` to stay on the current page. */
@@ -32,6 +32,7 @@ export const useAuthStore = create<AuthState>()(
 
       setAuth: (user, token) => {
         api.setToken(token);
+        persistAuthSession(user, token);
         set({ user, token });
       },
 
@@ -100,7 +101,13 @@ export const useAuthStore = create<AuthState>()(
       name: "autozone-auth",
       partialize: (s) => ({ user: s.user, token: s.token }),
       onRehydrateStorage: () => (state) => {
-        if (state?.token) api.setToken(state.token);
+        if (state?.token) {
+          api.setToken(state.token);
+          return;
+        }
+        // Fallback when hard navigation beat zustand persist
+        const legacy = typeof window !== "undefined" ? localStorage.getItem("auth_token") : null;
+        if (legacy) api.setToken(legacy);
       },
     }
   )

@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { AdminHeader } from "@/components/admin/admin-header";
 import { AnimatePresence, motion } from "framer-motion";
-import { useAuthStore, useIsAdmin } from "@/store/auth-store";
+import { useAuthStore } from "@/store/auth-store";
 import { api } from "@/lib/api/client";
 import {
   canAccessAdminPath,
@@ -18,14 +18,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
   const token = useAuthStore((s) => s.token);
-  const isAdmin = useIsAdmin();
-  const [hydrated, setHydrated] = useState(false);
   const [mobileSidebar, setMobileSidebar] = useState(false);
   const [permissions, setPermissions] = useState<RolePermissionsConfig | null>(null);
-
-  useEffect(() => {
-    setHydrated(true);
-  }, []);
 
   useEffect(() => {
     if (!mobileSidebar) return;
@@ -36,21 +30,13 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     };
   }, [mobileSidebar]);
 
-  // Client-side guard (middleware also protects; this covers soft navigations)
-  useEffect(() => {
-    if (!hydrated || pathname === "/admin/login") return;
-    if (!token || !user || !isAdmin) {
-      router.replace("/admin/login");
-    }
-  }, [hydrated, pathname, token, user, isAdmin, router]);
-
   useEffect(() => {
     if (pathname === "/admin/login") return;
-    if (!token || !isAdmin) return;
+    if (!token) return;
     api.adminGetRolePermissions().then((res) => {
       if (res.success && res.data) setPermissions(res.data);
     });
-  }, [pathname, token, isAdmin]);
+  }, [pathname, token]);
 
   const allowed = useMemo(
     () => (permissions ? getPermissionsForRole(permissions, user?.role) : null),
@@ -66,14 +52,6 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
   if (pathname === "/admin/login") {
     return <>{children}</>;
-  }
-
-  if (!hydrated || !token || !user || !isAdmin) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background text-sm text-muted-foreground">
-        Checking admin session…
-      </div>
-    );
   }
 
   const denied = Boolean(allowed && user && !canAccessAdminPath(pathname, allowed));

@@ -19,9 +19,12 @@ function isHttpsRequest(request: Request): boolean {
 }
 
 function authCookieOptions(request: Request, maxAge: number) {
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "";
+  const forceSecure =
+    appUrl.startsWith("https://") || process.env.NODE_ENV === "production";
   return {
     httpOnly: true,
-    secure: isHttpsRequest(request),
+    secure: forceSecure || isHttpsRequest(request),
     sameSite: "lax" as const,
     path: "/",
     maxAge,
