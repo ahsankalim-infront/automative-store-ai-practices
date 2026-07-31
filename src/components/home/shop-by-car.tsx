@@ -27,6 +27,7 @@ export function ShopByCar({ vehicleMakes }: { vehicleMakes: VehicleMake[] }) {
           title="Shop by Car Brand"
           subtitle="Browse accessories compatible with your vehicle make"
           viewAllHref="/products"
+          centered
         />
         <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 lg:grid-cols-4 xl:grid-cols-8 gap-3">
           {popularMakes.map((make, i) => (

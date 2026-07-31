@@ -16,7 +16,8 @@
     "seed": "tsx scripts/seed-json.ts",
     "mysql:seed-sql": "tsx scripts/generate-mysql-inserts.ts",
     "mysql:verify": "node scripts/verify-mysql-entity-tables.mjs",
-    "mysql:audit-crud": "tsx scripts/audit-entity-crud.ts"
+    "mysql:audit-crud": "tsx scripts/audit-entity-crud.ts",
+    "smoke:store": "node scripts/smoke-store-api.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.16",

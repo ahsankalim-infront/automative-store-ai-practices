@@ -18,6 +18,7 @@ export function BlogSection({ posts: blogPosts }: { posts: BlogPost[] }) {
           title="Auto Guides & News"
           subtitle="Expert tips, buying guides, and Pakistan auto industry updates"
           viewAllHref="/blog"
+          centered
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {posts.map((post, i) => (

@@ -175,3 +175,29 @@ export function categoriesFromQuery(categoryParam?: string): string[] {
   if (!categoryParam) return [];
   return categoryParam.split(",").map((s) => s.trim()).filter(Boolean);
 }
+
+/** Map URL / page search params to Express `/api/products` query params. */
+export function catalogQueryToApiParams(
+  searchParams: Record<string, string | string[] | undefined>
+): Record<string, string | undefined> {
+  const query = parseCatalogQuery(searchParams);
+  const params: Record<string, string | undefined> = {};
+
+  if (query.category) params.category = query.category;
+  if (query.brand) params.brand = query.brand;
+  if (query.q) params.q = query.q;
+  if (query.make) params.make = query.make;
+  if (query.model) params.model = query.model;
+  if (query.year != null) params.year = String(query.year);
+
+  const get = (key: string) => firstParam(searchParams[key]);
+  if (get("featured") === "true") params.featured = "true";
+  if (get("bestseller") === "true") params.bestseller = "true";
+  if (get("new") === "true") params.new = "true";
+  if (get("flashSale") === "true") params.flashSale = "true";
+
+  const limit = get("limit");
+  if (limit) params.limit = limit;
+
+  return params;
+}

@@ -15,6 +15,7 @@ export function ShopByBrand({ brands }: { brands: Brand[] }) {
           title="Shop by Brand"
           subtitle="Genuine products from world-class automotive brands"
           viewAllHref="/products"
+          centered
         />
         <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 2xl:grid-cols-10 gap-2.5 sm:gap-3">
           {brands.map((brand, i) => (

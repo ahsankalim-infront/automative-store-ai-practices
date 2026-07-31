@@ -13,10 +13,11 @@ interface ProductsSectionProps {
   products: Product[];
   viewAllHref?: string;
   cols?: 2 | 3 | 4 | 5;
+  centered?: boolean;
 }
 
 export function ProductsSection({
-  title, subtitle, badge, products, viewAllHref, cols = 4
+  title, subtitle, badge, products, viewAllHref, cols = 4, centered,
 }: ProductsSectionProps) {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
@@ -35,6 +36,7 @@ export function ProductsSection({
           subtitle={subtitle}
           badge={badge}
           viewAllHref={viewAllHref}
+          centered={centered}
         />
         {/* items-stretch (CSS grid default) + h-full on motion.div ensures equal-height cards */}
         <div className={`grid ${gridCols} gap-2.5 sm:gap-3 md:gap-4 items-stretch`}>

@@ -15,7 +15,18 @@ import { NewsletterSection } from "@/components/home/newsletter-section";
 import { SignatureShowcase } from "@/components/home/signature-showcase";
 import { resolveActiveSections } from "@/lib/home-layout/defaults";
 import type { HomeLayoutConfig, HomeSectionKey } from "@/lib/home-layout/types";
-import type { BlogPost, Brand, Category, Product, VehicleMake, BundleOffer, BundleOffersSectionConfig, HeroSlide } from "@/types";
+import type {
+  BlogPost,
+  Brand,
+  Category,
+  Product,
+  Review,
+  VehicleMake,
+  BundleOffer,
+  BundleOffersSectionConfig,
+  HeroSlide,
+  Service,
+} from "@/types";
 
 export interface HomePageData {
   featuredProducts: Product[];
@@ -29,6 +40,8 @@ export interface HomePageData {
   bundleSection: BundleOffersSectionConfig;
   bundleOffers: BundleOffer[];
   heroSlides: HeroSlide[];
+  reviews: Review[];
+  services: Service[];
 }
 
 function SectionShell({
@@ -72,6 +85,7 @@ function renderSection(key: HomeSectionKey, data: HomePageData) {
             subtitle="Car top covers, floor matting and custom seat covers — our most popular lines"
             products={data.featuredProducts}
             viewAllHref="/products"
+            centered
           />
         </SectionShell>
       );
@@ -89,6 +103,7 @@ function renderSection(key: HomeSectionKey, data: HomePageData) {
             products={data.bestSellers}
             viewAllHref="/products?bestseller=true"
             cols={4}
+            centered
           />
         </SectionShell>
       );
@@ -103,7 +118,7 @@ function renderSection(key: HomeSectionKey, data: HomePageData) {
         />
       );
     case "ppf_services":
-      return <PPFServicesBanner key={key} />;
+      return <PPFServicesBanner key={key} services={data.services} />;
     case "new_arrivals":
       return (
         <SectionShell key={key} className="py-12 sm:py-20 bg-card">
@@ -113,11 +128,12 @@ function renderSection(key: HomeSectionKey, data: HomePageData) {
             subtitle="Latest products added to our store"
             products={data.newArrivals}
             viewAllHref="/products?new=true"
+            centered
           />
         </SectionShell>
       );
     case "customer_reviews":
-      return <CustomerReviews key={key} />;
+      return <CustomerReviews key={key} reviews={data.reviews} />;
     case "blog":
       return <BlogSection key={key} posts={data.blogPosts} />;
     case "newsletter":

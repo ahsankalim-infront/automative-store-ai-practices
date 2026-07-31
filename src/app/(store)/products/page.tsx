@@ -1,7 +1,7 @@
 import { ProductsClient } from "./products-client";
 import { getProducts, getCategories, getBrands } from "@/lib/api/server";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { parseCatalogQuery } from "@/lib/products/catalog-filters";
+import { catalogQueryToApiParams, parseCatalogQuery } from "@/lib/products/catalog-filters";
 import type { Metadata } from "next";
 
 export const revalidate = 60;
@@ -18,8 +18,10 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   const params = await searchParams;
   const initialQuery = parseCatalogQuery(params);
 
+  const apiParams = catalogQueryToApiParams(params);
+
   const [products, categories, brands] = await Promise.all([
-    getProducts(),
+    getProducts(apiParams),
     getCategories(),
     getBrands(),
   ]);

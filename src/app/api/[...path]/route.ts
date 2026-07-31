@@ -82,9 +82,18 @@ async function proxy(request: Request, ctx: RouteCtx): Promise<Response> {
   const headers = new Headers();
   request.headers.forEach((value, key) => {
     const lower = key.toLowerCase();
-    if (lower === "host" || lower === "content-length" || lower === "connection") return;
+    if (
+      lower === "host" ||
+      lower === "content-length" ||
+      lower === "connection" ||
+      lower === "accept-encoding"
+    ) {
+      return;
+    }
     headers.set(key, value);
   });
+  // Avoid gzip stream passthrough — it can truncate in the Next proxy on some hosts.
+  headers.set("Accept-Encoding", "identity");
 
   const method = request.method.toUpperCase();
   // Follow redirects for non-auth GETs; auth POSTs use https base so they should not 301
@@ -142,10 +151,15 @@ async function proxy(request: Request, ctx: RouteCtx): Promise<Response> {
     return response;
   }
 
-  return new Response(upstream.body, {
+  const responseHeaders = copyUpstreamHeaders(upstream);
+  responseHeaders.delete("content-encoding");
+  responseHeaders.delete("content-length");
+
+  const body = await upstream.arrayBuffer();
+  return new Response(body, {
     status: upstream.status,
     statusText: upstream.statusText,
-    headers: copyUpstreamHeaders(upstream),
+    headers: responseHeaders,
   });
 }
 

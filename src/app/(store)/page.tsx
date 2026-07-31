@@ -13,6 +13,8 @@ import {
   getVehicleMakes,
   getBlogPosts,
   getPromotionPopup,
+  getReviews,
+  getServices,
 } from "@/lib/api/server";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import type { Metadata } from "next";
@@ -24,9 +26,25 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [layout, allProducts, categories, brands, vehicleMakes, blogPosts, bundleData, heroSlides, promotionPopup] = await Promise.all([
+  const [
+    layout,
+    categories,
+    brands,
+    vehicleMakes,
+    blogPosts,
+    bundleData,
+    heroSlides,
+    promotionPopup,
+    reviews,
+    services,
+    featuredFromApi,
+    bestSellersFromApi,
+    newArrivalsFromApi,
+    flashFromApi,
+    catalogSample,
+    signatureResults,
+  ] = await Promise.all([
     getHomeLayout(),
-    getProducts(),
     getCategories(),
     getBrands(),
     getVehicleMakes(),
@@ -34,19 +52,31 @@ export default async function HomePage() {
     getHomeBundleOffersData(),
     getHeroSlides(),
     getPromotionPopup(),
+    getReviews(),
+    getServices(),
+    getProducts({ featured: "true", limit: "12" }),
+    getProducts({ bestseller: "true", limit: "12" }),
+    getProducts({ new: "true", limit: "12" }),
+    getProducts({ flashSale: "true", limit: "12" }),
+    getProducts({ limit: "12" }),
+    Promise.all(
+      SIGNATURE_CATEGORY_SLUGS.map((slug) => getProducts({ category: slug, limit: "20" }))
+    ),
   ]);
 
-  const signatureProducts = allProducts.filter((p) =>
+  const signaturePool = signatureResults.flat();
+  const signatureProducts = signaturePool.filter((p) =>
     SIGNATURE_CATEGORY_SLUGS.includes(p.categorySlug as (typeof SIGNATURE_CATEGORY_SLUGS)[number])
   );
   const featuredProducts =
     signatureProducts.length > 0
       ? signatureProducts.filter((p) => p.isFeatured)
-      : allProducts.filter((p) => p.isFeatured);
-  const bestSellers = allProducts.filter((p) => p.isBestSeller);
-  const newArrivals = allProducts.filter((p) => p.isNew);
-  const flashProducts = allProducts.filter((p) => p.isFlashSale);
-  const saleProducts = flashProducts.length > 0 ? flashProducts : allProducts.slice(0, 4);
+      : featuredFromApi;
+  const bestSellers = bestSellersFromApi;
+  const newArrivals = newArrivalsFromApi;
+  const flashProducts = flashFromApi;
+  const saleProducts =
+    flashProducts.length > 0 ? flashProducts : catalogSample.slice(0, 4);
 
   return (
     <>
@@ -57,9 +87,9 @@ export default async function HomePage() {
         layout={layout}
         data={{
           featuredProducts:
-            featuredProducts.length > 0 ? featuredProducts : allProducts.slice(0, 8),
-          bestSellers: bestSellers.length > 0 ? bestSellers : allProducts.slice(0, 8),
-          newArrivals: newArrivals.length > 0 ? newArrivals : allProducts.slice(0, 8),
+            featuredProducts.length > 0 ? featuredProducts : catalogSample.slice(0, 8),
+          bestSellers: bestSellers.length > 0 ? bestSellers : catalogSample.slice(0, 8),
+          newArrivals: newArrivals.length > 0 ? newArrivals : catalogSample.slice(0, 8),
           saleProducts,
           categories,
           brands,
@@ -68,6 +98,8 @@ export default async function HomePage() {
           bundleSection: bundleData.section,
           bundleOffers: bundleData.offers,
           heroSlides,
+          reviews,
+          services,
         }}
       />
     </>
