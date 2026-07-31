@@ -49,13 +49,35 @@ export const useAuthStore = create<AuthState>()(
 
       adminLogin: async (email, password) => {
         set({ isLoading: true });
-        const res = await api.adminLogin(email, password);
-        set({ isLoading: false });
-        if (res.success && res.data) {
-          get().setAuth(res.data.user, res.data.token);
-          return { ok: true, user: res.data.user };
+        try {
+          const res = await fetch("/api/auth/admin/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ email, password }),
+          });
+          const json = (await res.json()) as {
+            success?: boolean;
+            data?: { user: User; token: string };
+            error?: string;
+          };
+          const data = json.data;
+          if (data?.user && data?.token) {
+            get().setAuth(data.user, data.token);
+            return { ok: true, user: data.user };
+          }
+          return {
+            ok: false,
+            error: json.error || `Login failed (${res.status})`,
+          };
+        } catch (err) {
+          return {
+            ok: false,
+            error: err instanceof Error ? err.message : "Login failed",
+          };
+        } finally {
+          set({ isLoading: false });
         }
-        return { ok: false, error: res.error || "Login failed" };
       },
 
       register: async (data) => {
