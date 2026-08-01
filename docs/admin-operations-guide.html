@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shahzad Poshish House — Admin & Store Operations Guide</title>
+  <style>
+    :root {
+      --primary: #d50000;
+      --primary-dark: #9b0000;
+      --secondary: #1a1a1a;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --accent: #fef2f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      background: var(--bg);
+      font-size: 11pt;
+    }
+
+    @page {
+      size: A4;
+      margin: 18mm 16mm 20mm 16mm;
+    }
+
+    @media print {
+      body { background: white; font-size: 10pt; }
+      .page { box-shadow: none; margin: 0; page-break-after: always; }
+      .page:last-child { page-break-after: auto; }
+      .no-print { display: none !important; }
+      a { color: inherit; text-decoration: none; }
+    }
+
+    .page {
+      max-width: 210mm;
+      min-height: 277mm;
+      margin: 0 auto 24px;
+      background: var(--card);
+      box-shadow: 0 8px 40px rgba(0,0,0,.08);
+      padding: 22mm 18mm;
+      position: relative;
+    }
+
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 250mm;
+      background: linear-gradient(145deg, #0a0a0a 0%, #1f1f1f 45%, #3a0505 100%);
+      color: white;
+      padding: 28mm 22mm;
+      margin: -22mm -18mm;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: rgba(213,0,0,.25);
+      border: 1px solid rgba(213,0,0,.5);
+      color: #fecaca;
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      width: fit-content;
+    }
+
+    .cover h1 {
+      font-size: 32pt;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      letter-spacing: -.02em;
+    }
+
+    .cover .subtitle {
+      font-size: 14pt;
+      color: #d1d5db;
+      max-width: 420px;
+      margin-bottom: 36px;
+    }
+
+    .cover-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: auto;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+
+    .cover-meta div {
+      font-size: 9.5pt;
+      color: #9ca3af;
+    }
+
+    .cover-meta strong { display: block; color: white; font-size: 11pt; margin-bottom: 2px; }
+
+    h2 {
+      font-size: 18pt;
+      font-weight: 800;
+      color: var(--secondary);
+      margin: 0 0 6px;
+      letter-spacing: -.02em;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 12pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 18px 0 8px;
+      page-break-after: avoid;
+    }
+
+    .section-label {
+      font-size: 8.5pt;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    p { margin-bottom: 10px; color: #374151; }
+
+    .lead { font-size: 11.5pt; color: #4b5563; margin-bottom: 18px; }
+
+    .toc { list-style: none; padding: 0; }
+    .toc li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dotted var(--border);
+      padding: 10px 0;
+      font-size: 10.5pt;
+    }
+    .toc li span:last-child { color: var(--muted); font-weight: 600; }
+
+    .flow {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 16px 0 20px;
+    }
+
+    .flow-step {
+      flex: 1;
+      min-width: 110px;
+      background: var(--accent);
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      position: relative;
+    }
+
+    .flow-step .num {
+      width: 24px; height: 24px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      font-size: 9pt;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 8px;
+    }
+
+    .flow-step strong { display: block; font-size: 9.5pt; margin-bottom: 4px; }
+    .flow-step span { font-size: 8.5pt; color: var(--muted); line-height: 1.4; }
+
+    .arrow { align-self: center; color: var(--primary); font-weight: 900; font-size: 14pt; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 14px 0; }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: white;
+      page-break-inside: avoid;
+    }
+
+    .card h4 {
+      font-size: 10.5pt;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--secondary);
+    }
+
+    .card p, .card li { font-size: 9.5pt; margin-bottom: 4px; }
+
+    .card ul { padding-left: 16px; margin-top: 6px; }
+
+    .highlight {
+      background: linear-gradient(90deg, #fef2f2, #fff);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+      font-size: 10pt;
+    }
+
+    .highlight strong { color: var(--primary-dark); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+
+    th {
+      background: var(--secondary);
+      color: white;
+      text-align: left;
+      padding: 9px 10px;
+      font-weight: 700;
+    }
+
+    th:first-child { border-radius: 8px 0 0 0; }
+    th:last-child { border-radius: 0 8px 0 0; }
+
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td { background: #fafafa; }
+
+    .badge {
+      display: inline-block;
+      font-size: 8pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .badge.green { background: #dcfce7; color: #166534; }
+    .badge.blue { background: #dbeafe; color: #1e40af; }
+
+    .checklist { list-style: none; padding: 0; }
+    .checklist li {
+      padding: 8px 0 8px 28px;
+      border-bottom: 1px solid var(--border);
+      font-size: 10pt;
+      position: relative;
+    }
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 8.5pt;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .page-num {
+      position: absolute;
+      bottom: 12mm;
+      right: 18mm;
+      font-size: 8.5pt;
+      color: var(--muted);
+    }
+
+    .diagram-box {
+      background: #111827;
+      color: #e5e7eb;
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.5pt;
+      line-height: 1.55;
+      margin: 14px 0;
+      white-space: pre;
+      page-break-inside: avoid;
+    }
+
+    .print-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(213,0,0,.35);
+      z-index: 100;
+    }
+    .print-btn:hover { background: var(--primary-dark); }
+  </style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">Save as PDF / Print</button>
+
+<!-- COVER -->
+<div class="page">
+  <div class="cover">
+    <div class="cover-badge">Operations Manual</div>
+    <h1>Admin Module &amp;<br/>Store Integration Guide</h1>
+    <p class="subtitle">How to manage Shahzad Poshish House — products, orders, content, and the live storefront.</p>
+    <div class="cover-meta">
+      <div><strong>Application</strong>Automotive Store Platform</div>
+      <div><strong>Audience</strong>Admin · Manager · Staff</div>
+      <div><strong>Store URL</strong>Your live website domain</div>
+      <div><strong>Admin URL</strong>/admin/login</div>
+      <div><strong>API Server</strong>api.shahzadposhishhouse.com</div>
+      <div><strong>Version</strong>July 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="page">
+  <div class="section-label">Contents</div>
+  <h2>Table of Contents</h2>
+  <ul class="toc">
+    <li><span>1. Big Picture — How Everything Connects</span><span>3</span></li>
+    <li><span>2. Logging In &amp; User Roles</span><span>4</span></li>
+    <li><span>3. Admin Dashboard Overview</span><span>5</span></li>
+    <li><span>4. Store ↔ Admin Integration</span><span>6</span></li>
+    <li><span>5. Daily Management Tasks</span><span>7</span></li>
+    <li><span>6. Products &amp; Categories</span><span>8</span></li>
+    <li><span>7. Orders, Customers &amp; Bookings</span><span>9</span></li>
+    <li><span>8. Marketing &amp; Homepage Content</span><span>10</span></li>
+    <li><span>9. Media, Settings &amp; SEO</span><span>11</span></li>
+    <li><span>10. Cache, Troubleshooting &amp; Deploy Notes</span><span>12</span></li>
+  </ul>
+
+  <div class="highlight">
+    <strong>Purpose of this guide:</strong> Help your team understand how the admin panel controls the customer-facing store, what happens when you save changes, and which screens to use for everyday work — without needing developer knowledge.
+  </div>
+  <div class="page-num">Page 2</div>
+</div>
+
+<!-- SECTION 1 -->
+<div class="page">
+  <div class="section-label">Section 1</div>
+  <h2>Big Picture — How Everything Connects</h2>
+  <p class="lead">The platform is split into two parts: the <strong>Storefront</strong> (what customers see) and the <strong>Admin Panel</strong> (where your team manages data). Both talk to the same central API and database.</p>
+
+  <div class="flow">
+    <div class="flow-step"><div class="num">1</div><strong>Customer / Admin Browser</strong><span>Opens website or /admin</span></div>
+    <div class="arrow">→</div>
+    <div class="flow-step"><div class="num">2</div><strong>Next.js Website</strong><span>Store pages + Admin UI</span></div>
+    <div class="arrow">→</div>
+    <div class="flow-step"><div class="num">3</div><strong>/api Proxy</strong><span>Same-origin API calls</span></div>
+    <div class="arrow">→</div>
+    <div class="flow-step"><div class="num">4</div><strong>Express API</strong><span>api.shahzadposhishhouse.com</span></div>
+    <div class="arrow">→</div>
+    <div class="flow-step"><div class="num">5</div><strong>MySQL Database</strong><span>All store data</span></div>
+  </div>
+
+  <div class="diagram-box">┌─────────────────────────────────────────────────────────────┐
+│  STOREFRONT (Customer)          ADMIN PANEL (Your Team)       │
+│  • Home, Products, Cart         • /admin/login              │
+│  • Checkout, Dashboard          • Products, Orders, CMS     │
+└───────────────┬─────────────────────────┬───────────────────┘
+                │   Both use /api/*       │
+                ▼                         ▼
+        ┌───────────────────────────────────────┐
+        │  Next.js Frontend (Website Host)      │
+        │  Proxies requests to backend API      │
+        └───────────────────┬───────────────────┘
+                            ▼
+        ┌───────────────────────────────────────┐
+        │  Express Backend API                    │
+        │  https://api.shahzadposhishhouse.com    │
+        └───────────────────┬───────────────────┘
+                            ▼
+        ┌───────────────────────────────────────┐
+        │  MySQL — products, orders, categories   │
+        │  settings, banners, users, etc.         │
+        └───────────────────────────────────────┘</div>
+
+  <h3>Key rule for resources</h3>
+  <p>When you change something in Admin and click <strong>Save</strong>, the data is stored in the database via the API. The storefront reads that same data — usually within <strong>60 seconds</strong>, or immediately after a cache clear.</p>
+  <div class="page-num">Page 3</div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="page">
+  <div class="section-label">Section 2</div>
+  <h2>Logging In &amp; User Roles</h2>
+
+  <h3>Admin login flow</h3>
+  <ol style="padding-left: 20px; font-size: 10pt; color: #374151;">
+    <li style="margin-bottom: 8px;">Go to <strong>/admin/login</strong> on your website.</li>
+    <li style="margin-bottom: 8px;">Enter admin email and password → click <strong>Sign In to Admin</strong>.</li>
+    <li style="margin-bottom: 8px;">The system calls <code>POST /api/auth/admin/login</code> → validates against the database.</li>
+    <li style="margin-bottom: 8px;">On success, you are redirected to <strong>/admin</strong> (Dashboard).</li>
+  </ol>
+
+  <table>
+    <tr><th>Role</th><th>Typical access</th></tr>
+    <tr><td><span class="badge">admin</span></td><td>Full access to all admin sections</td></tr>
+    <tr><td><span class="badge blue">manager</span></td><td>Full access (same as admin by default)</td></tr>
+    <tr><td><span class="badge green">staff</span></td><td>Limited access — Commerce, Marketing, Content (configurable at /admin/roles)</td></tr>
+    <tr><td>customer</td><td>Cannot access admin — uses /dashboard for their orders only</td></tr>
+  </table>
+
+  <h3>Managing staff permissions</h3>
+  <p>Navigate to <strong>Admin → System → Roles &amp; Permissions</strong> (<code>/admin/roles</code>). Here you can control which menu sections each role can see. Changes apply immediately for that user's next login.</p>
+
+  <div class="highlight">
+    <strong>Security note:</strong> Admin credentials are stored securely (hashed passwords). Never share login details in public channels. Create separate staff accounts instead of sharing one admin login.
+  </div>
+  <div class="page-num">Page 4</div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="page">
+  <div class="section-label">Section 3</div>
+  <h2>Admin Dashboard Overview</h2>
+  <p class="lead">After login, the sidebar organizes all management tools into logical groups.</p>
+
+  <div class="grid-2">
+    <div class="card"><h4>📊 Overview</h4><ul><li>Dashboard — sales stats, charts, recent orders</li><li>Analytics — deeper performance views</li><li>Reports — export business reports</li></ul></div>
+    <div class="card"><h4>🛒 Commerce</h4><ul><li>Products, Categories, Brands</li><li>Inventory (low stock)</li><li>Orders, Coupons</li></ul></div>
+    <div class="card"><h4>👥 Customers</h4><ul><li>Customer list</li><li>Reviews</li><li>Contact messages</li></ul></div>
+    <div class="card"><h4>🔧 Services</h4><ul><li>Services (PPF, detailing, etc.)</li><li>Bookings</li><li>Store branches</li><li>Vehicle makes/models</li></ul></div>
+    <div class="card"><h4>📣 Marketing</h4><ul><li>Banners, Hero slides</li><li>Bundle offers, Promotions</li><li>Promotion popups</li></ul></div>
+    <div class="card"><h4>📝 Content</h4><ul><li>Blog posts</li><li>About content</li><li>Home layout</li><li>CMS pages</li></ul></div>
+    <div class="card"><h4>⚙️ System</h4><ul><li>Settings, SEO</li><li>Media library</li><li>Cache, Activity logs</li><li>Roles, Notifications</li></ul></div>
+  </div>
+
+  <h3>Generic CRUD pattern</h3>
+  <p>Most admin list pages (Products, Categories, Brands, etc.) use the same pattern:</p>
+  <ul class="checklist">
+    <li><strong>List</strong> — search, filter, sort all records</li>
+    <li><strong>Add</strong> — create new item with form fields</li>
+    <li><strong>Edit</strong> — update existing item</li>
+    <li><strong>Delete</strong> — remove item (with confirmation)</li>
+  </ul>
+  <div class="page-num">Page 5</div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="page">
+  <div class="section-label">Section 4</div>
+  <h2>Store ↔ Admin Integration</h2>
+  <p class="lead">This section explains how admin changes appear on the live store.</p>
+
+  <table>
+    <tr><th>Admin action</th><th>Storefront effect</th></tr>
+    <tr><td>Add / edit <strong>Product</strong></td><td>Appears in catalog, search, homepage sections (if flagged Featured/Bestseller/New/Flash Sale)</td></tr>
+    <tr><td>Set category <strong>Inactive</strong></td><td>Category hidden from nav; products in that category hidden from public store &amp; search</td></tr>
+    <tr><td>Update <strong>Hero slides / Banners</strong></td><td>Homepage visuals update after cache refresh (~60s or manual clear)</td></tr>
+    <tr><td>Change <strong>Home layout</strong></td><td>Reorder or hide homepage sections (Top Products, Flash Sale, Reviews, etc.)</td></tr>
+    <tr><td>Edit <strong>Settings</strong></td><td>Store name, phone, shipping rates, announcement bar update globally</td></tr>
+    <tr><td>Upload <strong>Media</strong></td><td>Images available for products, banners, blog — served from API /uploads/</td></tr>
+    <tr><td>Update <strong>Order status</strong></td><td>Customer sees status on Track Order / Dashboard</td></tr>
+    <tr><td>Create <strong>Coupon</strong></td><td>Active coupons work at checkout validation</td></tr>
+  </table>
+
+  <h3>Important: Active vs Inactive</h3>
+  <div class="highlight">
+    Many items have an <strong>Active</strong> toggle (categories, banners, coupons, promotion popups). Only <strong>active</strong> items appear on the customer website. If a product exists in Admin but customers cannot find it, check:<br/><br/>
+    1) Is its <strong>category Active</strong>? &nbsp; 2) Is the product <strong>In Stock</strong>? &nbsp; 3) Try <strong>Admin → Cache → Clear All</strong>.
+  </div>
+
+  <h3>Homepage product sections</h3>
+  <p>Homepage blocks (Top Products, Best Sellers, New Arrivals, Flash Sale) pull products from the API using flags:</p>
+  <div class="grid-3">
+    <div class="card"><h4>Featured</h4><p>Top Products section</p></div>
+    <div class="card"><h4>Best Seller</h4><p>Best Sellers section</p></div>
+    <div class="card"><h4>New + Flash Sale</h4><p>New Arrivals &amp; Flash Sale</p></div>
+  </div>
+  <div class="page-num">Page 6</div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="page">
+  <div class="section-label">Section 5</div>
+  <h2>Daily Management Tasks</h2>
+
+  <h3>Morning checklist</h3>
+  <ul class="checklist">
+    <li>Check <strong>Dashboard</strong> for new orders and pending count</li>
+    <li>Review <strong>Orders</strong> — confirm / process pending orders</li>
+    <li>Check <strong>Contact Messages</strong> and <strong>Bookings</strong></li>
+    <li>Review <strong>Inventory</strong> for low-stock products</li>
+    <li>Check <strong>Notifications</strong> for system alerts</li>
+  </ul>
+
+  <h3>Weekly checklist</h3>
+  <ul class="checklist">
+    <li>Update featured / bestseller products for homepage</li>
+    <li>Review and publish <strong>Blog</strong> or promotion content</li>
+    <li>Verify <strong>Banners</strong> and hero slides are current</li>
+    <li>Run a <strong>Report</strong> for sales summary</li>
+    <li>Review <strong>Activity Logs</strong> for admin actions</li>
+  </ul>
+
+  <h3>Order status workflow</h3>
+  <table>
+    <tr><th>Status</th><th>Meaning</th></tr>
+    <tr><td>Pending</td><td>Order received — awaiting confirmation</td></tr>
+    <tr><td>Confirmed</td><td>Order accepted</td></tr>
+    <tr><td>Processing</td><td>Being prepared</td></tr>
+    <tr><td>Shipped</td><td>Dispatched to customer</td></tr>
+    <tr><td>Out for delivery</td><td>With courier</td></tr>
+    <tr><td>Delivered</td><td>Completed</td></tr>
+    <tr><td>Cancelled / Returned / Refunded</td><td>Exception states</td></tr>
+  </table>
+  <div class="page-num">Page 7</div>
+</div>
+
+<!-- SECTION 6 -->
+<div class="page">
+  <div class="section-label">Section 6</div>
+  <h2>Products &amp; Categories</h2>
+
+  <h3>Adding a new product</h3>
+  <ol style="padding-left: 20px; font-size: 10pt;">
+    <li>Admin → <strong>Products</strong> → Add New</li>
+    <li>Fill: Name, SKU, Price, Stock, Category, Brand</li>
+    <li>Upload images via Media library or image URLs</li>
+    <li>Set flags: Featured, New, Best Seller, Flash Sale (for homepage)</li>
+    <li>Add description, specifications, vehicle compatibility if needed</li>
+    <li>Save — product appears on store within ~60 seconds</li>
+  </ol>
+
+  <h3>Categories</h3>
+  <p>Admin → <strong>Categories</strong>. Each category has:</p>
+  <div class="grid-2">
+    <div class="card"><h4>Slug</h4><p>URL identifier (e.g. car-floor-matting)</p></div>
+    <div class="card"><h4>Active toggle</h4><p>Must be ON for storefront visibility</p></div>
+    <div class="card"><h4>Sort order</h4><p>Controls menu display order</p></div>
+    <div class="card"><h4>Icon &amp; image</h4><p>Used in category grids &amp; nav</p></div>
+  </div>
+
+  <div class="highlight">
+    <strong>Common issue:</strong> Product visible in Admin but not in store search → ensure the product's category is <strong>Active</strong>. Inactive categories hide all their products from the public website.
+  </div>
+  <div class="page-num">Page 8</div>
+</div>
+
+<!-- SECTION 7 -->
+<div class="page">
+  <div class="section-label">Section 7</div>
+  <h2>Orders, Customers &amp; Bookings</h2>
+
+  <h3>Orders (/admin/orders)</h3>
+  <p>View all customer orders. Update status as the order progresses. Order details include items, shipping address, payment method, and totals. Dashboard shows revenue and order charts filtered by period.</p>
+
+  <h3>Customers (/admin/customers)</h3>
+  <p>View registered customers. You can update profile fields but typically do not delete customer records. Customers use <strong>/dashboard</strong> on the store for their own orders and profile.</p>
+
+  <h3>Service bookings (/admin/bookings)</h3>
+  <p>When customers book PPF, detailing, or other services via the store, bookings appear here. Update status: pending → confirmed → in progress → completed.</p>
+
+  <h3>Reviews (/admin/reviews)</h3>
+  <p>Manage customer product reviews. Reviews affect product star ratings shown on the storefront.</p>
+
+  <h3>Contact messages (/admin/contact-messages)</h3>
+  <p>Messages submitted through the Contact page. View and delete — no edit needed.</p>
+  <div class="page-num">Page 9</div>
+</div>
+
+<!-- SECTION 8 -->
+<div class="page">
+  <div class="section-label">Section 8</div>
+  <h2>Marketing &amp; Homepage Content</h2>
+
+  <table>
+    <tr><th>Admin screen</th><th>What it controls on the store</th></tr>
+    <tr><td><strong>Hero Slides</strong></td><td>Main homepage carousel banners</td></tr>
+    <tr><td><strong>Banners</strong></td><td>Promo strips (position: hero, middle, bottom, sidebar)</td></tr>
+    <tr><td><strong>Bundle Offers</strong></td><td>Homepage bundle deal cards + section title</td></tr>
+    <tr><td><strong>Promotions</strong></td><td>Popup modal on store visit (delay, dismiss days)</td></tr>
+    <tr><td><strong>Home Layout</strong></td><td>Which sections appear and in what order (mobile vs desktop)</td></tr>
+    <tr><td><strong>Blog</strong></td><td>/blog listing and article pages</td></tr>
+    <tr><td><strong>About Content</strong></td><td>About page team &amp; milestones</td></tr>
+    <tr><td><strong>CMS Pages</strong></td><td>Custom content pages from settings</td></tr>
+  </table>
+
+  <h3>Home layout sections (examples)</h3>
+  <p>Hero · Categories · Top Products · Shop by Car · Flash Sale · Best Sellers · Shop by Brand · Bundle Offers · PPF Services · New Arrivals · Customer Reviews · Blog · Newsletter</p>
+
+  <p>Disable a section in Home Layout if you do not want it on the homepage. Reorder sections to change visual priority.</p>
+  <div class="page-num">Page 10</div>
+</div>
+
+<!-- SECTION 9 -->
+<div class="page">
+  <div class="section-label">Section 9</div>
+  <h2>Media, Settings &amp; SEO</h2>
+
+  <h3>Media library (/admin/media)</h3>
+  <ul class="checklist">
+    <li>Upload product images, banners, PDFs (max 10MB per file)</li>
+    <li>Files stored on API server under <strong>/uploads/</strong></li>
+    <li>Copy image URL and paste into product or banner forms</li>
+    <li>Delete unused files to save server space</li>
+  </ul>
+
+  <h3>Store settings (/admin/settings)</h3>
+  <p>Business name, phones, email, address, shipping charges, free shipping threshold, currency, business hours, announcement bar text, contact persons.</p>
+
+  <h3>SEO (/admin/seo)</h3>
+  <p>Default meta title/description, Open Graph image, and per-page SEO overrides for better Google and social sharing.</p>
+
+  <h3>Deployment architecture (for IT team)</h3>
+  <table>
+    <tr><th>Component</th><th>Host</th><th>Env variables</th></tr>
+    <tr><td>Store + Admin UI</td><td>Vercel / cPanel / VPS</td><td>BACKEND_URL, JWT_SECRET, NEXT_PUBLIC_APP_URL</td></tr>
+    <tr><td>API Backend</td><td>api.shahzadposhishhouse.com</td><td>MYSQL_*, JWT_SECRET, CORS_ORIGIN, DATA_SOURCE=mysql</td></tr>
+  </table>
+  <div class="page-num">Page 11</div>
+</div>
+
+<!-- SECTION 10 -->
+<div class="page">
+  <div class="section-label">Section 10</div>
+  <h2>Cache, Troubleshooting &amp; Quick Reference</h2>
+
+  <h3>When changes don't appear on the store</h3>
+  <ol style="padding-left: 20px; font-size: 10pt;">
+    <li>Wait 60 seconds (automatic cache refresh)</li>
+    <li>Go to <strong>Admin → System → Cache</strong> → Clear All (or Catalog / Content scope)</li>
+    <li>Hard refresh browser: Ctrl+Shift+R (Windows) or Cmd+Shift+R (Mac)</li>
+    <li>Verify item is <strong>Active</strong> and category is <strong>Active</strong></li>
+  </ol>
+
+  <h3>Admin login issues</h3>
+  <ul class="checklist">
+    <li>Confirm email/password are correct for an admin/manager/staff account</li>
+    <li>Check API health: <strong>/api/backend-status</strong> on your site</li>
+    <li>Ensure frontend BACKEND_URL points to production API</li>
+    <li>JWT_SECRET must match on frontend and API server</li>
+  </ul>
+
+  <h3>API health check</h3>
+  <p>Visit: <code>https://your-website.com/api/backend-status</code></p>
+  <p>Should show: <code>"connected": true</code> and <code>"backendUrl": "https://api.shahzadposhishhouse.com"</code></p>
+
+  <h3>Support escalation</h3>
+  <div class="grid-2">
+    <div class="card"><h4>Content / catalog issues</h4><p>Admin team — check category active, cache, product flags</p></div>
+    <div class="card"><h4>Orders / payments</h4><p>Admin → Orders; verify customer dashboard &amp; track order</p></div>
+    <div class="card"><h4>Website down / API errors</h4><p>IT — check API /health, server logs, env variables</p></div>
+    <div class="card"><h4>New features / bugs</h4><p>Development team — codebase: automotive-store project</p></div>
+  </div>
+
+  <div class="footer-note">
+    Shahzad Poshish House — Admin Operations Guide · Generated for internal resource training · © 2026
+  </div>
+  <div class="page-num">Page 12</div>
+</div>
+
+</body>
+</html>
