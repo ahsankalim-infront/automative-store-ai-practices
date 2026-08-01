@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import { buildNextImageConfig } from "./src/lib/images/config";
 
-const DEFAULT_BACKEND_URL = "https://api.shahzadposhishhouse.com";
+const DEFAULT_BACKEND_URL = "https://api.localhost.com";
 
 const backendUrl = (
   process.env.BACKEND_URL ||

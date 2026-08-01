@@ -40,8 +40,8 @@ for (const name of [".env.production.local", ".env.production", ".env.local", ".
 
 // Hard fallback — frontend-only deploy always targets production API
 if (!process.env.BACKEND_URL && !process.env.NEXT_PUBLIC_BACKEND_URL) {
-  process.env.BACKEND_URL = "https://api.shahzadposhishhouse.com";
-  process.env.NEXT_PUBLIC_BACKEND_URL = "https://api.shahzadposhishhouse.com";
+  process.env.BACKEND_URL = "https://api.localhost.com";
+  process.env.NEXT_PUBLIC_BACKEND_URL = "https://api.localhost.com";
 }
 
 const port = parseInt(process.env.PORT || "3000", 10);
