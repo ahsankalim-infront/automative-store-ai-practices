@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { SectionHeader } from "@/components/shared/section-header";
+import { SectionHeader, SectionViewAll } from "@/components/shared/section-header";
 import { ProductCard } from "@/components/product/product-card";
 import { QuickViewModal } from "@/components/product/quick-view-modal";
 import type { Product } from "@/types";
@@ -35,10 +35,8 @@ export function ProductsSection({
           title={title}
           subtitle={subtitle}
           badge={badge}
-          viewAllHref={viewAllHref}
           centered={centered}
         />
-        {/* items-stretch (CSS grid default) + h-full on motion.div ensures equal-height cards */}
         <div className={`grid ${gridCols} gap-2.5 sm:gap-3 md:gap-4 items-stretch`}>
           {products.map((product, i) => (
             <motion.div
@@ -53,6 +51,9 @@ export function ProductsSection({
             </motion.div>
           ))}
         </div>
+        {viewAllHref && (
+          <SectionViewAll href={viewAllHref} centered={centered} />
+        )}
       </div>
 
       {quickViewProduct && (

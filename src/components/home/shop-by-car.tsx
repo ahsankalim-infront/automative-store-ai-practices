@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Car } from "lucide-react";
-import { SectionHeader } from "@/components/shared/section-header";
+import { SectionHeader, SectionViewAll } from "@/components/shared/section-header";
 import type { VehicleMake } from "@/types";
 
 const brandColors: Record<string, string> = {
@@ -26,7 +26,6 @@ export function ShopByCar({ vehicleMakes }: { vehicleMakes: VehicleMake[] }) {
           badge="Vehicle Fit"
           title="Shop by Car Brand"
           subtitle="Browse accessories compatible with your vehicle make"
-          viewAllHref="/products"
           centered
         />
         <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 lg:grid-cols-4 xl:grid-cols-8 gap-3">
@@ -53,6 +52,7 @@ export function ShopByCar({ vehicleMakes }: { vehicleMakes: VehicleMake[] }) {
             </motion.div>
           ))}
         </div>
+        <SectionViewAll href="/products" centered />
       </div>
     </section>
   );

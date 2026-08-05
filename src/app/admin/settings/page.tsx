@@ -106,8 +106,10 @@ export default function AdminSettingsPage() {
         .filter((p) => p.name && p.phones.length > 0),
     };
     const res = await api.adminUpdateSettings(payload);
-    if (res.success) toast.success("Settings saved");
-    else toast.error(res.error || "Save failed");
+    if (res.success) {
+      await api.adminClearCache("settings").catch(() => undefined);
+      toast.success("Settings saved — storefront will update shortly");
+    } else toast.error(res.error || "Save failed");
     setSaving(false);
   };
 

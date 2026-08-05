@@ -13,7 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SectionHeader } from "@/components/shared/section-header";
+import { SectionHeader, SectionViewAll } from "@/components/shared/section-header";
 import { formatPrice } from "@/lib/utils";
 import type { Service, ServiceType } from "@/types";
 
@@ -111,8 +111,6 @@ export function PPFServicesBanner({ services }: { services: Service[] }) {
           badge="Premium Services"
           title="Protect & Detail Your Vehicle"
           subtitle="Trusted by 50,000+ car owners across Pakistan. Certified technicians at dedicated dustfree studios."
-          viewAllHref="/services"
-          viewAllLabel="All Services"
           centered
           dark
           className="[&_h2]:text-white [&_p]:text-gray-400 mb-10 sm:mb-12"
@@ -227,6 +225,8 @@ export function PPFServicesBanner({ services }: { services: Service[] }) {
             );
           })}
         </div>
+
+        <SectionViewAll href="/services" label="All Services" centered dark />
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}

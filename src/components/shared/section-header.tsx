@@ -7,10 +7,53 @@ interface SectionHeaderProps {
   subtitle?: string;
   viewAllHref?: string;
   viewAllLabel?: string;
+  /** @default bottom — View All renders below the section content via SectionViewAll */
+  viewAllPosition?: "header" | "bottom";
   centered?: boolean;
   className?: string;
   badge?: string;
   dark?: boolean;
+}
+
+function viewAllLinkClass(centered?: boolean, dark?: boolean) {
+  return cn(
+    "inline-flex items-center gap-2 text-sm font-semibold transition-all duration-200",
+    "px-5 py-2.5 sm:px-6 sm:py-3 rounded-full border",
+    "hover:border-primary hover:text-primary hover:gap-2.5",
+    centered ? "mx-auto" : "",
+    dark
+      ? "border-white/20 text-white hover:bg-white/10 bg-white/5"
+      : "text-primary bg-primary/5 border-primary/20 hover:bg-primary/10"
+  );
+}
+
+export function SectionViewAll({
+  href,
+  label = "View All",
+  centered,
+  dark,
+  className,
+}: {
+  href: string;
+  label?: string;
+  centered?: boolean;
+  dark?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "mt-8 sm:mt-10 w-full min-w-0",
+        centered ? "flex justify-center" : "flex justify-center sm:justify-end",
+        className
+      )}
+    >
+      <Link href={href} className={viewAllLinkClass(centered, dark)}>
+        {label}
+        <ArrowRight className="h-4 w-4" />
+      </Link>
+    </div>
+  );
 }
 
 export function SectionHeader({
@@ -18,11 +61,14 @@ export function SectionHeader({
   subtitle,
   viewAllHref,
   viewAllLabel = "View All",
+  viewAllPosition = "bottom",
   centered,
   className,
   badge,
   dark,
 }: SectionHeaderProps) {
+  const showViewAllInHeader = viewAllHref && viewAllPosition === "header";
+
   return (
     <div
       className={cn(
@@ -68,20 +114,13 @@ export function SectionHeader({
           </p>
         )}
       </div>
-      {viewAllHref && (
+      {showViewAllInHeader && (
         <Link
           href={viewAllHref}
-          className={cn(
-            "inline-flex items-center gap-1.5 text-sm font-semibold transition-all duration-200 shrink-0",
-            "px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-border hover:border-primary hover:text-primary hover:gap-2.5",
-            centered ? "self-center" : "self-start sm:self-auto",
-            dark
-              ? "border-white/20 text-white hover:bg-white/5"
-              : "text-primary bg-primary/5 hover:bg-primary/10"
-          )}
+          className={cn(viewAllLinkClass(centered, dark), "shrink-0 self-start sm:self-auto")}
         >
           {viewAllLabel}
-          <ArrowRight className="h-3.5 w-3.5" />
+          <ArrowRight className="h-4 w-4" />
         </Link>
       )}
     </div>

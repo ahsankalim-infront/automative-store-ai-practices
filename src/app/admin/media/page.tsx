@@ -143,7 +143,9 @@ export default function AdminMediaPage() {
   };
 
   const copyUrl = async (file: UploadedFile) => {
-    const fullUrl = `${window.location.origin}${file.url}`;
+    // const fullUrl = `${window.location.origin}${file.url}`;
+
+    const fullUrl = `https://api.shahzadposhishhouse.com${file.url}`;
     await navigator.clipboard.writeText(fullUrl);
     setCopiedId(file.id);
     toast.success("URL copied");

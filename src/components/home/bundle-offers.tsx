@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AppImage as Image } from "@/components/ui/app-image";
 import { motion } from "framer-motion";
 import { Package, ArrowRight, Percent } from "lucide-react";
-import { SectionHeader } from "@/components/shared/section-header";
+import { SectionHeader, SectionViewAll } from "@/components/shared/section-header";
 import { formatPrice } from "@/lib/utils";
 import { resolveBundleTag } from "@/lib/bundles/defaults";
 import type { BundleOffer, BundleOffersSectionConfig } from "@/types";
@@ -23,7 +23,6 @@ export function BundleOffers({ section, offers }: BundleOffersProps) {
           badge={section.badge}
           title={section.title}
           subtitle={section.subtitle}
-          viewAllHref={section.viewAllHref}
           centered
         />
         <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-5">
@@ -81,6 +80,9 @@ export function BundleOffers({ section, offers }: BundleOffersProps) {
             );
           })}
         </div>
+        {section.viewAllHref && (
+          <SectionViewAll href={section.viewAllHref} centered />
+        )}
       </div>
     </section>
   );

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { AppImage as Image } from "@/components/ui/app-image";
-import { SectionHeader } from "@/components/shared/section-header";
+import { SectionHeader, SectionViewAll } from "@/components/shared/section-header";
 import { SIGNATURE_CATEGORY_SLUGS } from "@/lib/brand/signature-categories";
 import type { Category } from "@/types";
 
@@ -298,7 +298,6 @@ export function CategoriesGrid({ categories }: { categories: Category[] }) {
           badge="Top Categories"
           title="Shop by Category"
           subtitle="Car top covers, floor matting, custom seat covers and more"
-          viewAllHref="/products"
           centered
         />
         <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-2.5 sm:gap-3 md:gap-4">
@@ -365,6 +364,7 @@ export function CategoriesGrid({ categories }: { categories: Category[] }) {
             );
           })}
         </div>
+        <SectionViewAll href="/products" centered />
       </div>
     </section>
   );

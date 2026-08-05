@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AppImage as Image } from "@/components/ui/app-image";
 import { motion } from "framer-motion";
 import { Clock, ArrowRight, Eye } from "lucide-react";
-import { SectionHeader } from "@/components/shared/section-header";
+import { SectionHeader, SectionViewAll } from "@/components/shared/section-header";
 import { formatDate } from "@/lib/utils";
 import type { BlogPost } from "@/types";
 
@@ -17,7 +17,6 @@ export function BlogSection({ posts: blogPosts }: { posts: BlogPost[] }) {
           badge="Latest News"
           title="Auto Guides & News"
           subtitle="Expert tips, buying guides, and Pakistan auto industry updates"
-          viewAllHref="/blog"
           centered
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -65,6 +64,7 @@ export function BlogSection({ posts: blogPosts }: { posts: BlogPost[] }) {
             </motion.div>
           ))}
         </div>
+        <SectionViewAll href="/blog" centered />
       </div>
     </section>
   );

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { AppImage as Image } from "@/components/ui/app-image";
 import { motion } from "framer-motion";
-import { SectionHeader } from "@/components/shared/section-header";
+import { SectionHeader, SectionViewAll } from "@/components/shared/section-header";
 import type { Brand } from "@/types";
 
 export function ShopByBrand({ brands }: { brands: Brand[] }) {
@@ -14,7 +14,6 @@ export function ShopByBrand({ brands }: { brands: Brand[] }) {
           badge="Trusted Brands"
           title="Shop by Brand"
           subtitle="Genuine products from world-class automotive brands"
-          viewAllHref="/products"
           centered
         />
         <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 2xl:grid-cols-10 gap-2.5 sm:gap-3">
@@ -46,6 +45,7 @@ export function ShopByBrand({ brands }: { brands: Brand[] }) {
             </motion.div>
           ))}
         </div>
+        <SectionViewAll href="/products" centered />
       </div>
     </section>
   );
