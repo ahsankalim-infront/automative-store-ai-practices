@@ -15,7 +15,11 @@
   --muted: #f3f4f6;
   --muted-foreground: #6b7280;
   --surface: #f9fafb;
-  --ring: #d50000;
+  --ring: var(--theme-primary, #d50000);
+  --theme-primary: #d50000;
+  --theme-primary-dark: #b71c1c;
+  --theme-primary-light: #ff5252;
+  --theme-secondary: #111111;
   --radius: 0.75rem;
   --chart-grid: #f0f0f0;
   --chart-tick: #6b7280;
@@ -40,11 +44,11 @@ html.dark {
 }
 
 @theme inline {
-  --color-primary: #d50000;
-  --color-primary-dark: #b71c1c;
-  --color-primary-light: #ff5252;
-  --color-brand-dark: #111111;
-  --color-secondary: var(--color-brand-dark);
+  --color-primary: var(--theme-primary);
+  --color-primary-dark: var(--theme-primary-dark);
+  --color-primary-light: var(--theme-primary-light);
+  --color-brand-dark: var(--theme-secondary);
+  --color-secondary: var(--theme-secondary);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -136,7 +140,7 @@ html.dark {
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, #d50000, #ff5252);
+    background: linear-gradient(135deg, var(--theme-primary), var(--theme-primary-light));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -245,9 +249,9 @@ html.dark .skeleton {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d50000;
+  background: var(--theme-primary);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #b71c1c;
+  background: var(--theme-primary-dark);
 }

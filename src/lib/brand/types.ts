@@ -1,3 +1,5 @@
+import type { StoreThemeId } from "@/lib/theme/presets";
+
 export interface BrandContact {
   name: string;
   phones: string[];
@@ -23,6 +25,7 @@ export interface BrandConfig {
   orderPrefix: string;
   businessHours: string;
   announcementText: string;
+  themeId: StoreThemeId;
 }
 
 export interface StoreContactPerson {

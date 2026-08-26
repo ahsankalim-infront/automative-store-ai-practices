@@ -364,6 +364,7 @@ function columnMap(collection: string, item: Row): { id: string; table: string; 
           express_shipping: asNum(data.expressShipping, 250),
           free_shipping_threshold: asNum(data.freeShippingThreshold, 1500),
           currency: asStr(data.currency, "PKR"),
+          theme_id: asStr(data.themeId, "sph-red"),
           cms_pages: data.cmsPages ? asJson(data.cmsPages) : null,
           data: json,
         },

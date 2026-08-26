@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 fontSize: "14px",
                 padding: "12px 16px",
               },
-              success: { iconTheme: { primary: "#D50000", secondary: "#fff" } },
+              success: { iconTheme: { primary: "var(--theme-primary, #D50000)", secondary: "#fff" } },
             }}
           />
         </ThemeProvider>

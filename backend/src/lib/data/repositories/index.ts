@@ -595,6 +595,9 @@ export async function deleteOrder(id: string): Promise<boolean> {
 
 // ─── Settings ────────────────────────────────────────────────────────────────
 
+import { DEFAULT_STORE_THEME_ID, isStoreThemeId } from "@/lib/theme/presets";
+import type { StoreThemeId } from "@/lib/theme/presets";
+
 export interface StoreContactPerson {
   name: string;
   phones: string[];
@@ -621,6 +624,7 @@ export interface StoreSettings {
   expressShipping: number;
   freeShippingThreshold: number;
   currency: string;
+  themeId: StoreThemeId;
   cmsPages: { slug: string; title: string; content: string }[];
 }
 
@@ -649,6 +653,7 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   expressShipping: 250,
   freeShippingThreshold: 1500,
   currency: "PKR",
+  themeId: DEFAULT_STORE_THEME_ID,
   cmsPages: [],
 };
 
@@ -660,6 +665,10 @@ function normalizeStoreSettings(raw?: Partial<StoreSettings> | null): StoreSetti
     contactPersons:
       raw.contactPersons?.length ? raw.contactPersons : DEFAULT_STORE_SETTINGS.contactPersons,
     cmsPages: raw.cmsPages ?? DEFAULT_STORE_SETTINGS.cmsPages,
+    themeId:
+      raw.themeId && isStoreThemeId(String(raw.themeId))
+        ? raw.themeId
+        : DEFAULT_STORE_THEME_ID,
   };
 }
 

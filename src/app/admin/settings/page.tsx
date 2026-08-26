@@ -1,12 +1,18 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Save, Settings, Plus, Trash2, Building2, Users } from "lucide-react";
+import { Save, Settings, Plus, Trash2, Building2, Users, Palette } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { api } from "@/lib/api/client";
 import toast from "react-hot-toast";
 import type { StoreContactPerson } from "@/lib/brand/types";
+import { ThemePicker } from "@/components/admin/theme-picker";
+import {
+  DEFAULT_STORE_THEME_ID,
+  isStoreThemeId,
+  type StoreThemeId,
+} from "@/lib/theme/presets";
 
 interface SettingsForm {
   storeName: string;
@@ -28,6 +34,7 @@ interface SettingsForm {
   expressShipping: number;
   freeShippingThreshold: number;
   currency: string;
+  themeId: StoreThemeId;
 }
 
 const emptyContact = (): StoreContactPerson => ({ name: "", phones: [""] });
@@ -53,6 +60,7 @@ export default function AdminSettingsPage() {
     expressShipping: 250,
     freeShippingThreshold: 1500,
     currency: "PKR",
+    themeId: DEFAULT_STORE_THEME_ID,
   });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -88,6 +96,10 @@ export default function AdminSettingsPage() {
           expressShipping: Number(d.expressShipping) || 250,
           freeShippingThreshold: Number(d.freeShippingThreshold) || 1500,
           currency: String(d.currency || "PKR"),
+          themeId:
+            d.themeId && isStoreThemeId(String(d.themeId))
+              ? (String(d.themeId) as StoreThemeId)
+              : DEFAULT_STORE_THEME_ID,
         });
       }
       setLoading(false);
@@ -321,6 +333,24 @@ export default function AdminSettingsPage() {
             </div>
           ))}
         </div>
+      </Card>
+
+      <Card padding="md">
+        <div className="flex items-center gap-3 mb-6">
+          <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center">
+            <Palette className="h-5 w-5 text-primary" />
+          </div>
+          <div>
+            <p className="font-bold text-foreground">Store Theme</p>
+            <p className="text-xs text-gray-500">
+              Color palette for storefront and admin — buttons, links, accents, header
+            </p>
+          </div>
+        </div>
+        <ThemePicker
+          value={form.themeId}
+          onChange={(themeId) => setForm((prev) => ({ ...prev, themeId }))}
+        />
       </Card>
 
       <Card padding="md">

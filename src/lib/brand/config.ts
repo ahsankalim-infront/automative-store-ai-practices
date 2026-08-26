@@ -1,5 +1,7 @@
 import type { BrandConfig } from "./types";
 import type { StoreSettings } from "@/lib/data/repositories";
+import type { StoreThemeId } from "@/lib/theme/presets";
+import { DEFAULT_STORE_THEME_ID, isStoreThemeId } from "@/lib/theme/presets";
 
 export const DEFAULT_BRAND: BrandConfig = {
   name: "Shahzad Poshish House",
@@ -29,6 +31,7 @@ export const DEFAULT_BRAND: BrandConfig = {
   orderPrefix: "SHP",
   businessHours: "Monday – Saturday: 10:00 AM – 8:00 PM",
   announcementText: "Premium poshish & seat covers",
+  themeId: DEFAULT_STORE_THEME_ID,
 };
 
 /** @deprecated Use getBrandConfig() or useBrand() for runtime values */
@@ -58,6 +61,10 @@ export function storeSettingsToBrand(settings: StoreSettings): BrandConfig {
     orderPrefix: settings.orderPrefix || DEFAULT_BRAND.orderPrefix,
     businessHours: settings.businessHours || DEFAULT_BRAND.businessHours,
     announcementText: settings.announcementText || DEFAULT_BRAND.announcementText,
+    themeId:
+      settings.themeId && isStoreThemeId(settings.themeId)
+        ? settings.themeId
+        : DEFAULT_STORE_THEME_ID,
   };
 }
 

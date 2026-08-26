@@ -23,6 +23,7 @@
     "expressShipping": 250,
     "freeShippingThreshold": 1500,
     "currency": "PKR",
+    "themeId": "sph-red",
     "cmsPages": [
       {
         "slug": "privacy-policy",
