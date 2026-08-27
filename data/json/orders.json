@@ -121,5 +121,83 @@
     },
     "createdAt": "2026-07-12T08:00:00Z",
     "updatedAt": "2026-07-12T10:00:00Z"
+  },
+  {
+    "id": "189ad23e-9bec-4390-86f3-50edc8cca6cc",
+    "orderNumber": "SHP-2026-834132",
+    "userId": "u-admin",
+    "items": [
+      {
+        "id": "67308eb7-80cd-40b7-9e86-943923f126b0",
+        "productId": "p-018",
+        "productName": "Premium Fitted Car Top Cover — Paint-Safe Lining",
+        "productImage": "https://images.unsplash.com/photo-1546411649-b27262a68b4e?auto=format&fit=crop&w=600&h=600&q=80",
+        "productSlug": "premium-fitted-car-top-cover",
+        "sku": "TC-PREM-FIT",
+        "quantity": 1,
+        "price": 9500,
+        "originalPrice": 12000,
+        "installationRequested": false
+      }
+    ],
+    "subtotal": 9500,
+    "shippingCost": 0,
+    "discount": 0,
+    "tax": 0,
+    "total": 9500,
+    "status": "pending",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "shippingAddress": {
+      "fullName": "Admin User",
+      "phone": "0300-0000001",
+      "address": "house",
+      "city": "lahore",
+      "state": "Punjab",
+      "postalCode": "87354",
+      "country": "Pakistan"
+    },
+    "notes": "Order placed through AI shopping assistant",
+    "createdAt": "2026-08-27T08:20:34.132Z",
+    "updatedAt": "2026-08-27T08:20:34.132Z"
+  },
+  {
+    "id": "379a8293-1e1f-4842-9aeb-b7193b133ee1",
+    "orderNumber": "SHP-2026-010726",
+    "userId": "u-admin",
+    "items": [
+      {
+        "id": "f0aba2c5-7ceb-4cef-b0f6-b9b420818206",
+        "productId": "p-017",
+        "productName": "Universal Waterproof Car Top Cover — All Weather",
+        "productImage": "https://images.unsplash.com/photo-1542317048-7a6ce1a438c8?auto=format&fit=crop&w=600&h=600&q=80",
+        "productSlug": "universal-waterproof-car-top-cover",
+        "sku": "TC-UNI-WP",
+        "quantity": 1,
+        "price": 6500,
+        "originalPrice": 8500,
+        "installationRequested": false
+      }
+    ],
+    "subtotal": 6500,
+    "shippingCost": 0,
+    "discount": 0,
+    "tax": 0,
+    "total": 6500,
+    "status": "pending",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "shippingAddress": {
+      "fullName": "Admin User",
+      "phone": "0300-0000001",
+      "address": "house",
+      "city": "lahore",
+      "state": "Punjab",
+      "postalCode": "87354",
+      "country": "Pakistan"
+    },
+    "notes": "Order placed through AI shopping assistant",
+    "createdAt": "2026-08-27T08:23:30.726Z",
+    "updatedAt": "2026-08-27T08:23:30.726Z"
   }
 ]

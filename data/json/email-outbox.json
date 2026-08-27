@@ -1,0 +1,52 @@
+[
+  {
+    "to": [
+      "shahzadahmed6626@gmail.com",
+      "admin@autozone.pk"
+    ],
+    "subject": "New Order SHP-2026-010726 — Rs.6,500 | Shahzad Poshish House",
+    "preview": "New order — Shahzad Poshish House\nOrder: SHP-2026-010726\nCustomer: Admin User\nPhone: 0300-0000001\nAddress: house, lahore\nItems:\n- Universal Waterproof Car Top Cover — All Weather x1 = Rs.6,500\nSubtota",
+    "attachments": [
+      "SHP-2026-010726-order-summary.pdf"
+    ],
+    "mode": "outbox-dev",
+    "queuedAt": "2026-08-27T08:23:30.796Z"
+  },
+  {
+    "to": [
+      "admin@autozone.pk"
+    ],
+    "subject": "Order Confirmed — SHP-2026-010726 | Shahzad Poshish House",
+    "preview": "Order confirmation — Shahzad Poshish House\nOrder: SHP-2026-010726\nCustomer: Admin User\nPhone: 0300-0000001\nAddress: house, lahore\nItems:\n- Universal Waterproof Car Top Cover — All Weather x1 = Rs.6,50",
+    "attachments": [
+      "SHP-2026-010726-order-summary.pdf"
+    ],
+    "mode": "outbox-dev",
+    "queuedAt": "2026-08-27T08:23:30.792Z"
+  },
+  {
+    "to": [
+      "shahzadahmed6626@gmail.com",
+      "admin@autozone.pk"
+    ],
+    "subject": "New Order SHP-2026-834132 — Rs.9,500 | Shahzad Poshish House",
+    "preview": "New order — Shahzad Poshish House\nOrder: SHP-2026-834132\nCustomer: Admin User\nPhone: 0300-0000001\nAddress: house, lahore\nItems:\n- Premium Fitted Car Top Cover — Paint-Safe Lining x1 = Rs.9,500\nSubtota",
+    "attachments": [
+      "SHP-2026-834132-order-summary.pdf"
+    ],
+    "mode": "outbox-dev",
+    "queuedAt": "2026-08-27T08:20:34.571Z"
+  },
+  {
+    "to": [
+      "admin@autozone.pk"
+    ],
+    "subject": "Order Confirmed — SHP-2026-834132 | Shahzad Poshish House",
+    "preview": "Order confirmation — Shahzad Poshish House\nOrder: SHP-2026-834132\nCustomer: Admin User\nPhone: 0300-0000001\nAddress: house, lahore\nItems:\n- Premium Fitted Car Top Cover — Paint-Safe Lining x1 = Rs.9,50",
+    "attachments": [
+      "SHP-2026-834132-order-summary.pdf"
+    ],
+    "mode": "outbox-dev",
+    "queuedAt": "2026-08-27T08:20:34.567Z"
+  }
+]

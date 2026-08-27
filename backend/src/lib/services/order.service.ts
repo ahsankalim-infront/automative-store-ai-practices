@@ -21,30 +21,44 @@ export interface CreateOrderInput {
 }
 
 export async function createOrderFromCart(input: CreateOrderInput): Promise<Order> {
+  const products = new Map<string, NonNullable<Awaited<ReturnType<typeof getProductById>>>>();
+  const requestedQuantities = new Map<string, number>();
   for (const item of input.items) {
+    if (!Number.isInteger(item.quantity) || item.quantity <= 0) {
+      throw new Error(`Invalid quantity for ${item.name}`);
+    }
     const product = await getProductById(item.productId);
     if (!product || !isProductSellable(product)) {
       throw new Error(`${item.name} is sold out`);
     }
-    if (item.quantity > product.stock) {
+    const requested = (requestedQuantities.get(item.productId) || 0) + item.quantity;
+    if (requested > product.stock) {
       throw new Error(`Only ${product.stock} unit(s) of ${item.name} available`);
     }
+    products.set(item.productId, product);
+    requestedQuantities.set(item.productId, requested);
   }
 
-  const orderItems: OrderItem[] = input.items.map((item) => ({
-    id: crypto.randomUUID(),
-    productId: item.productId,
-    productName: item.name,
-    productImage: item.image,
-    productSlug: item.slug,
-    sku: item.slug,
-    quantity: item.quantity,
-    price: item.price,
-    originalPrice: item.originalPrice,
-    variant: item.variant,
-    installationRequested: item.installationRequested,
-    installationPrice: item.installationPrice,
-  }));
+  // Never trust browser-supplied names, prices, images, or installation charges.
+  const orderItems: OrderItem[] = input.items.map((item) => {
+    const product = products.get(item.productId)!;
+    const installationRequested =
+      item.installationRequested === true && product.installationAvailable;
+    return {
+      id: crypto.randomUUID(),
+      productId: product.id,
+      productName: product.name,
+      productImage: product.images[0]?.url || "",
+      productSlug: product.slug,
+      sku: product.sku,
+      quantity: item.quantity,
+      price: product.price,
+      originalPrice: product.originalPrice,
+      variant: item.variant,
+      installationRequested,
+      installationPrice: installationRequested ? product.installationPrice : undefined,
+    };
+  });
 
   const subtotal = orderItems.reduce(
     (s, i) => s + i.price * i.quantity + (i.installationPrice || 0),
@@ -70,9 +84,13 @@ export async function createOrderFromCart(input: CreateOrderInput): Promise<Orde
   }
 
   const settings = await getStoreSettings();
+  const standardShipping =
+    subtotal >= settings.freeShippingThreshold ? 0 : settings.standardShipping;
+  const allowedShippingCosts = new Set([standardShipping, settings.expressShipping]);
   const shippingCost =
-    input.shippingCost ??
-    (subtotal >= settings.freeShippingThreshold ? 0 : settings.standardShipping);
+    input.shippingCost != null && allowedShippingCosts.has(input.shippingCost)
+      ? input.shippingCost
+      : standardShipping;
   const total = Math.max(0, subtotal + shippingCost - discount);
 
   const order: Order = {
@@ -98,10 +116,10 @@ export async function createOrderFromCart(input: CreateOrderInput): Promise<Orde
   const saved = await saveOrder(order);
 
   // Decrement stock; products with stock <= 0 become sold out via normalizeProductAvailability
-  for (const item of input.items) {
-    const product = await getProductById(item.productId);
+  for (const [productId, quantity] of requestedQuantities) {
+    const product = products.get(productId);
     if (!product) continue;
-    const nextStock = Math.max(0, product.stock - item.quantity);
+    const nextStock = Math.max(0, product.stock - quantity);
     await updateProduct(product.id, {
       stock: nextStock,
       inStock: nextStock > 0,

@@ -2258,5 +2258,51 @@
     "entityId": "1a904676-cc6f-4259-b738-83bd9dc1f33a",
     "userAgent": "node",
     "path": "/api/newsletter"
+  },
+  {
+    "id": "d2f6e4ab-d59b-4fe1-8e30-b0836672f9f9",
+    "status": "success",
+    "createdAt": "2026-08-27T08:20:34.168Z",
+    "action": "order.create",
+    "category": "order",
+    "message": "Order SHP-2026-834132 placed (9500 PKR)",
+    "actorId": "u-admin",
+    "actorEmail": "admin@autozone.pk",
+    "actorName": "Admin User",
+    "actorRole": "admin",
+    "entityType": "order",
+    "entityId": "189ad23e-9bec-4390-86f3-50edc8cca6cc",
+    "metadata": {
+      "orderNumber": "SHP-2026-834132",
+      "total": 9500,
+      "itemCount": 1,
+      "paymentMethod": "cod"
+    },
+    "ip": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path": "/api/orders"
+  },
+  {
+    "id": "aeb7d428-b6ed-4212-aa20-b9784bf99176",
+    "status": "success",
+    "createdAt": "2026-08-27T08:23:30.752Z",
+    "action": "order.create",
+    "category": "order",
+    "message": "Order SHP-2026-010726 placed (6500 PKR)",
+    "actorId": "u-admin",
+    "actorEmail": "admin@autozone.pk",
+    "actorName": "Admin User",
+    "actorRole": "admin",
+    "entityType": "order",
+    "entityId": "379a8293-1e1f-4842-9aeb-b7193b133ee1",
+    "metadata": {
+      "orderNumber": "SHP-2026-010726",
+      "total": 6500,
+      "itemCount": 1,
+      "paymentMethod": "cod"
+    },
+    "ip": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path": "/api/orders"
   }
 ]

@@ -10,4 +10,11 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default TrackOrderClient;
+export default async function TrackOrderPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ order?: string }>;
+}) {
+  const params = await searchParams;
+  return <TrackOrderClient initialOrderNumber={params.order || ""} />;
+}

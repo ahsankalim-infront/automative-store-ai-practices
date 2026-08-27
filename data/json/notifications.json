@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "03f25a31-fa6c-461a-9c6b-82201f5efc56",
+    "userId": "u-admin",
+    "audience": "customer",
+    "type": "order_placed",
+    "title": "Order placed successfully",
+    "body": "SHP-2026-834132 — Rs.9,500. We'll notify you when it ships.",
+    "orderId": "189ad23e-9bec-4390-86f3-50edc8cca6cc",
+    "orderNumber": "SHP-2026-834132",
+    "link": "/dashboard/orders",
+    "read": false,
+    "emailSent": true,
+    "pushSent": false,
+    "createdAt": "2026-08-27T08:20:34.574Z"
+  },
+  {
+    "id": "8525f910-4261-484e-aef4-e936ea110d05",
+    "userId": "u-admin",
+    "audience": "admin",
+    "type": "order_placed",
+    "title": "New order received",
+    "body": "SHP-2026-834132 · Admin User · Rs.9,500",
+    "orderId": "189ad23e-9bec-4390-86f3-50edc8cca6cc",
+    "orderNumber": "SHP-2026-834132",
+    "link": "/admin/orders",
+    "read": false,
+    "emailSent": true,
+    "pushSent": true,
+    "createdAt": "2026-08-27T08:20:34.580Z"
+  },
+  {
+    "id": "721653e6-fa13-430c-9c5b-574ab0e20e90",
+    "userId": "u-admin",
+    "audience": "customer",
+    "type": "order_placed",
+    "title": "Order placed successfully",
+    "body": "SHP-2026-010726 — Rs.6,500. We'll notify you when it ships.",
+    "orderId": "379a8293-1e1f-4842-9aeb-b7193b133ee1",
+    "orderNumber": "SHP-2026-010726",
+    "link": "/dashboard/orders",
+    "read": false,
+    "emailSent": true,
+    "pushSent": false,
+    "createdAt": "2026-08-27T08:23:30.801Z"
+  },
+  {
+    "id": "bc5deaea-3289-4841-8893-eafd8493b631",
+    "userId": "u-admin",
+    "audience": "admin",
+    "type": "order_placed",
+    "title": "New order received",
+    "body": "SHP-2026-010726 · Admin User · Rs.6,500",
+    "orderId": "379a8293-1e1f-4842-9aeb-b7193b133ee1",
+    "orderNumber": "SHP-2026-010726",
+    "link": "/admin/orders",
+    "read": false,
+    "emailSent": true,
+    "pushSent": true,
+    "createdAt": "2026-08-27T08:23:30.821Z"
+  }
+]

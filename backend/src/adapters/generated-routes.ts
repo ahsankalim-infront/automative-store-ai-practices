@@ -29,39 +29,40 @@ import * as r24 from "../routes/api/admin/role-permissions/route";
 import * as r25 from "../routes/api/admin/seo/route";
 import * as r26 from "../routes/api/admin/settings/route";
 import * as r27 from "../routes/api/admin/stats/route";
-import * as r28 from "../routes/api/auth/admin/login/route";
-import * as r29 from "../routes/api/auth/login/route";
-import * as r30 from "../routes/api/auth/logout/route";
-import * as r31 from "../routes/api/auth/me/route";
-import * as r32 from "../routes/api/auth/register/route";
-import * as r33 from "../routes/api/banners/route";
-import * as r34 from "../routes/api/blogs/[slug]/route";
-import * as r35 from "../routes/api/blogs/route";
-import * as r36 from "../routes/api/bookings/route";
-import * as r37 from "../routes/api/brand/route";
-import * as r38 from "../routes/api/brands/route";
-import * as r39 from "../routes/api/bundle-offers/route";
-import * as r40 from "../routes/api/categories/route";
-import * as r41 from "../routes/api/contact/route";
-import * as r42 from "../routes/api/coupons/validate/route";
-import * as r43 from "../routes/api/hero-slides/route";
-import * as r44 from "../routes/api/home-layout/route";
-import * as r45 from "../routes/api/newsletter/route";
-import * as r46 from "../routes/api/notifications/[id]/route";
-import * as r47 from "../routes/api/notifications/route";
-import * as r48 from "../routes/api/orders/[id]/summary-pdf/route";
-import * as r49 from "../routes/api/orders/route";
-import * as r50 from "../routes/api/orders/track/route";
-import * as r51 from "../routes/api/products/[slug]/route";
-import * as r52 from "../routes/api/products/route";
-import * as r53 from "../routes/api/promotion-popup/route";
-import * as r54 from "../routes/api/reviews/route";
-import * as r55 from "../routes/api/search/route";
-import * as r56 from "../routes/api/seo/route";
-import * as r57 from "../routes/api/services/route";
-import * as r58 from "../routes/api/stores/route";
-import * as r59 from "../routes/api/users/me/route";
-import * as r60 from "../routes/api/vehicles/route";
+import * as r28 from "../routes/api/ai/shop/route";
+import * as r29 from "../routes/api/auth/admin/login/route";
+import * as r30 from "../routes/api/auth/login/route";
+import * as r31 from "../routes/api/auth/logout/route";
+import * as r32 from "../routes/api/auth/me/route";
+import * as r33 from "../routes/api/auth/register/route";
+import * as r34 from "../routes/api/banners/route";
+import * as r35 from "../routes/api/blogs/[slug]/route";
+import * as r36 from "../routes/api/blogs/route";
+import * as r37 from "../routes/api/bookings/route";
+import * as r38 from "../routes/api/brand/route";
+import * as r39 from "../routes/api/brands/route";
+import * as r40 from "../routes/api/bundle-offers/route";
+import * as r41 from "../routes/api/categories/route";
+import * as r42 from "../routes/api/contact/route";
+import * as r43 from "../routes/api/coupons/validate/route";
+import * as r44 from "../routes/api/hero-slides/route";
+import * as r45 from "../routes/api/home-layout/route";
+import * as r46 from "../routes/api/newsletter/route";
+import * as r47 from "../routes/api/notifications/[id]/route";
+import * as r48 from "../routes/api/notifications/route";
+import * as r49 from "../routes/api/orders/[id]/summary-pdf/route";
+import * as r50 from "../routes/api/orders/route";
+import * as r51 from "../routes/api/orders/track/route";
+import * as r52 from "../routes/api/products/[slug]/route";
+import * as r53 from "../routes/api/products/route";
+import * as r54 from "../routes/api/promotion-popup/route";
+import * as r55 from "../routes/api/reviews/route";
+import * as r56 from "../routes/api/search/route";
+import * as r57 from "../routes/api/seo/route";
+import * as r58 from "../routes/api/services/route";
+import * as r59 from "../routes/api/stores/route";
+import * as r60 from "../routes/api/users/me/route";
+import * as r61 from "../routes/api/vehicles/route";
 
 export const GENERATED_ROUTES: { expressPath: string; mod: RouteModule }[] = [
   { expressPath: "/api/about-content", mod: r0 },
@@ -92,37 +93,38 @@ export const GENERATED_ROUTES: { expressPath: string; mod: RouteModule }[] = [
   { expressPath: "/api/admin/seo", mod: r25 },
   { expressPath: "/api/admin/settings", mod: r26 },
   { expressPath: "/api/admin/stats", mod: r27 },
-  { expressPath: "/api/auth/admin/login", mod: r28 },
-  { expressPath: "/api/auth/login", mod: r29 },
-  { expressPath: "/api/auth/logout", mod: r30 },
-  { expressPath: "/api/auth/me", mod: r31 },
-  { expressPath: "/api/auth/register", mod: r32 },
-  { expressPath: "/api/banners", mod: r33 },
-  { expressPath: "/api/blogs/:slug", mod: r34 },
-  { expressPath: "/api/blogs", mod: r35 },
-  { expressPath: "/api/bookings", mod: r36 },
-  { expressPath: "/api/brand", mod: r37 },
-  { expressPath: "/api/brands", mod: r38 },
-  { expressPath: "/api/bundle-offers", mod: r39 },
-  { expressPath: "/api/categories", mod: r40 },
-  { expressPath: "/api/contact", mod: r41 },
-  { expressPath: "/api/coupons/validate", mod: r42 },
-  { expressPath: "/api/hero-slides", mod: r43 },
-  { expressPath: "/api/home-layout", mod: r44 },
-  { expressPath: "/api/newsletter", mod: r45 },
-  { expressPath: "/api/notifications/:id", mod: r46 },
-  { expressPath: "/api/notifications", mod: r47 },
-  { expressPath: "/api/orders/:id/summary-pdf", mod: r48 },
-  { expressPath: "/api/orders", mod: r49 },
-  { expressPath: "/api/orders/track", mod: r50 },
-  { expressPath: "/api/products/:slug", mod: r51 },
-  { expressPath: "/api/products", mod: r52 },
-  { expressPath: "/api/promotion-popup", mod: r53 },
-  { expressPath: "/api/reviews", mod: r54 },
-  { expressPath: "/api/search", mod: r55 },
-  { expressPath: "/api/seo", mod: r56 },
-  { expressPath: "/api/services", mod: r57 },
-  { expressPath: "/api/stores", mod: r58 },
-  { expressPath: "/api/users/me", mod: r59 },
-  { expressPath: "/api/vehicles", mod: r60 },
+  { expressPath: "/api/ai/shop", mod: r28 },
+  { expressPath: "/api/auth/admin/login", mod: r29 },
+  { expressPath: "/api/auth/login", mod: r30 },
+  { expressPath: "/api/auth/logout", mod: r31 },
+  { expressPath: "/api/auth/me", mod: r32 },
+  { expressPath: "/api/auth/register", mod: r33 },
+  { expressPath: "/api/banners", mod: r34 },
+  { expressPath: "/api/blogs/:slug", mod: r35 },
+  { expressPath: "/api/blogs", mod: r36 },
+  { expressPath: "/api/bookings", mod: r37 },
+  { expressPath: "/api/brand", mod: r38 },
+  { expressPath: "/api/brands", mod: r39 },
+  { expressPath: "/api/bundle-offers", mod: r40 },
+  { expressPath: "/api/categories", mod: r41 },
+  { expressPath: "/api/contact", mod: r42 },
+  { expressPath: "/api/coupons/validate", mod: r43 },
+  { expressPath: "/api/hero-slides", mod: r44 },
+  { expressPath: "/api/home-layout", mod: r45 },
+  { expressPath: "/api/newsletter", mod: r46 },
+  { expressPath: "/api/notifications/:id", mod: r47 },
+  { expressPath: "/api/notifications", mod: r48 },
+  { expressPath: "/api/orders/:id/summary-pdf", mod: r49 },
+  { expressPath: "/api/orders", mod: r50 },
+  { expressPath: "/api/orders/track", mod: r51 },
+  { expressPath: "/api/products/:slug", mod: r52 },
+  { expressPath: "/api/products", mod: r53 },
+  { expressPath: "/api/promotion-popup", mod: r54 },
+  { expressPath: "/api/reviews", mod: r55 },
+  { expressPath: "/api/search", mod: r56 },
+  { expressPath: "/api/seo", mod: r57 },
+  { expressPath: "/api/services", mod: r58 },
+  { expressPath: "/api/stores", mod: r59 },
+  { expressPath: "/api/users/me", mod: r60 },
+  { expressPath: "/api/vehicles", mod: r61 },
 ];

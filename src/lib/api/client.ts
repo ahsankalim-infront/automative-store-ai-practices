@@ -110,6 +110,19 @@ class ApiClient {
     return this.get<import("@/lib/search/catalog-search").CatalogSearchResult>(`/search?${qs}`);
   }
 
+  shopAssistantStatus() {
+    return this.get<{ enabled: boolean }>("/ai/shop");
+  }
+
+  shopAssistant(messages: { role: "user" | "assistant"; content: string }[]) {
+    return this.post<{
+      reply: string;
+      products: import("@/types").Product[];
+      usedFallback: boolean;
+      compare?: boolean;
+    }>("/ai/shop", { messages });
+  }
+
   product(slug: string) {
     return this.get<import("@/types").Product>(`/products/${slug}`);
   }

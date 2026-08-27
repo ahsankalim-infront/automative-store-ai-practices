@@ -3,6 +3,7 @@ import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { WhatsAppFloatingButton } from "@/components/layout/whatsapp-floating-button";
+import { AiShopAssistant } from "@/components/layout/ai-shop-assistant";
 import { MobileStoreNavProvider } from "@/components/layout/mobile-store-nav";
 import { StoreCategoryBar } from "@/components/layout/store-category-bar";
 import { BrandProvider } from "@/lib/brand/brand-context";
@@ -30,6 +31,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
             <Footer />
           </div>
           <WhatsAppFloatingButton />
+          <AiShopAssistant />
         </div>
       </MobileStoreNavProvider>
     </BrandProvider>

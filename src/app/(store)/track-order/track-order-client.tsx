@@ -95,9 +95,9 @@ function OrderTrackingCard({ result }: { result: PublicOrderTracking }) {
   );
 }
 
-export default function TrackOrderClient() {
+export default function TrackOrderClient({ initialOrderNumber = "" }: { initialOrderNumber?: string }) {
   const brand = useBrand();
-  const [orderNumber, setOrderNumber] = useState("");
+  const [orderNumber, setOrderNumber] = useState(initialOrderNumber);
   const [phone, setPhone] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
