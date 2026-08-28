@@ -8,8 +8,8 @@ import {
   CheckCircle,
   Copy,
   GitCompareArrows,
-  MapPin,
   MessageCircle,
+  MessageSquare,
   Package,
   RotateCcw,
   Send,
@@ -236,6 +236,27 @@ export function AiShopAssistant() {
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }, [messages, open, loading, panel]);
 
+  // The widget is a full-screen sheet on phones, so lock the page behind it.
+  useEffect(() => {
+    if (!open || !window.matchMedia("(max-width: 639px)").matches) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (panel) setPanel(null);
+      else setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, panel]);
+
   const whatsappUrl = useMemo(() => {
     if (!brand.whatsapp?.replace(/\D/g, "")) return null;
     const text = encodeURIComponent("Hi! I need help choosing a product.");
@@ -284,10 +305,6 @@ export function AiShopAssistant() {
 
   const pushAssistant = (content: string, extra?: Partial<ChatMessage>) => {
     setMessages((prev) => [...prev, { id: newId(), role: "assistant", content, ...extra }]);
-  };
-
-  const openPanel = (next: Exclude<Panel, null>) => {
-    setPanel((current) => (current === next ? null : next));
   };
 
   const openCheckout = () => {
@@ -516,11 +533,13 @@ export function AiShopAssistant() {
         aria-label={open ? "Close shopping assistant" : "Open AI shopping assistant"}
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          "fixed z-[55] flex h-14 w-14 items-center justify-center rounded-full",
+          "fixed z-[55] h-14 w-14 items-center justify-center rounded-full",
           "bg-primary text-white shadow-lg shadow-primary/30",
           "transition-all hover:scale-105 active:scale-95",
           "bottom-[calc(8.75rem+env(safe-area-inset-bottom,0px))] right-4",
-          "lg:bottom-24 lg:right-6"
+          "lg:bottom-24 lg:right-6",
+          // The mobile sheet has its own close button, so keep the screen clear.
+          open ? "hidden sm:flex" : "flex"
         )}
       >
         {open ? <X className="h-6 w-6" /> : <Sparkles className="h-6 w-6" />}
@@ -532,93 +551,166 @@ export function AiShopAssistant() {
       </button>
 
       {open && (
+        <button
+          type="button"
+          aria-label="Close shopping assistant"
+          onClick={() => setOpen(false)}
+          className="fixed inset-0 z-[56] bg-black/50 backdrop-blur-sm sm:hidden"
+        />
+      )}
+
+      {open && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="AI shopping assistant"
           className={cn(
-            "fixed z-[56] flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-2xl dark:bg-gray-950",
-            "right-4 w-[min(26rem,calc(100vw-2rem))]",
-            "bottom-[calc(12.75rem+env(safe-area-inset-bottom,0px))] h-[min(40rem,calc(100dvh-15rem))]",
-            "lg:bottom-44 lg:right-6 lg:h-[40rem] lg:w-[30rem]"
+            "fixed z-[57] flex flex-col overflow-hidden bg-white shadow-2xl dark:bg-gray-950",
+            // Phones: full-screen sheet so the table and forms get real room.
+            "inset-0",
+            // Tablets and up: docked panel beside the floating buttons.
+            "sm:inset-auto sm:bottom-24 sm:right-4 sm:rounded-2xl sm:border sm:border-border",
+            "sm:h-[min(38rem,calc(100dvh-8rem))] sm:w-[23rem]",
+            "md:w-[27rem]",
+            "lg:bottom-24 lg:right-6 lg:h-[min(40rem,calc(100dvh-9rem))] lg:w-[30rem]"
           )}
         >
-          <div className="flex items-center gap-1.5 border-b border-border bg-primary px-3 py-3 text-white">
-            <Sparkles className="h-4 w-4 shrink-0" />
+          <div className="flex items-center gap-2 bg-primary px-3 py-2.5 pt-[max(0.625rem,env(safe-area-inset-top,0px))] text-white sm:pt-2.5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15">
+              <Sparkles className="h-4 w-4" />
+            </span>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold leading-tight">Shopping assistant</p>
-              <p className="truncate text-[11px] text-white/80">
-                {brand.shortName} · ask, compare, order
+              <p className="truncate text-sm font-semibold leading-tight">Shopping assistant</p>
+              <p className="flex items-center gap-1.5 truncate text-[11px] text-white/80">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-green-400" />
+                <span className="truncate">Online · {brand.shortName}</span>
               </p>
             </div>
 
             <button
               type="button"
               onClick={resetChat}
-              className="rounded-lg bg-white/15 p-1.5 hover:bg-white/25"
+              className="rounded-lg bg-white/15 p-2 hover:bg-white/25"
               aria-label="Start a new chat"
               title="New chat"
             >
               <RotateCcw className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => openPanel("compare")}
-              className={cn(
-                "relative rounded-lg p-1.5",
-                panel === "compare" ? "bg-white text-primary" : "bg-white/15 hover:bg-white/25"
-              )}
-              aria-label="Compare products"
-              title="Compare products"
-            >
-              <GitCompareArrows className="h-4 w-4" />
-              {compareProducts.length > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-400 px-1 text-[9px] font-bold text-gray-900">
-                  {compareProducts.length}
-                </span>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => openPanel("cart")}
-              className={cn(
-                "relative rounded-lg p-1.5",
-                panel === "cart" ? "bg-white text-primary" : "bg-white/15 hover:bg-white/25"
-              )}
-              aria-label="Open cart"
-              title="Cart"
-            >
-              <ShoppingCart className="h-4 w-4" />
-              {cartCount > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[9px] font-bold text-primary">
-                  {cartCount}
-                </span>
-              )}
             </button>
             {whatsappUrl && (
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-white/15 p-1.5 hover:bg-white/25"
+                className="hidden rounded-lg bg-white/15 p-2 hover:bg-white/25 xs:block"
                 aria-label="Continue on WhatsApp"
                 title="WhatsApp"
               >
                 <MessageCircle className="h-4 w-4" />
               </a>
             )}
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="rounded-lg bg-white/15 p-2 hover:bg-white/25"
+              aria-label="Close shopping assistant"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
 
+          {panel === "checkout" || panel === "order" ? (
+            <div className="flex items-center gap-1 border-b border-border px-2 py-2">
+              <button
+                type="button"
+                onClick={() => setPanel(panel === "order" ? null : "cart")}
+                className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 hover:text-foreground dark:hover:bg-gray-900"
+                aria-label="Go back"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <h3 className="min-w-0 flex-1 truncate text-sm font-bold">{panelTitle[panel]}</h3>
+            </div>
+          ) : (
+            <div
+              role="tablist"
+              aria-label="Assistant sections"
+              className="grid grid-cols-3 border-b border-border"
+            >
+              {(
+                [
+                  { id: null, label: "Chat", icon: MessageSquare, badge: 0 },
+                  {
+                    id: "compare" as const,
+                    label: "Compare",
+                    icon: GitCompareArrows,
+                    badge: compareProducts.length,
+                  },
+                  {
+                    id: "cart" as const,
+                    label: "Cart",
+                    icon: ShoppingCart,
+                    badge: cartCount,
+                  },
+                ] as const
+              ).map((tab) => {
+                const active = panel === tab.id;
+                const Icon = tab.icon;
+                return (
+                  <button
+                    key={tab.label}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setPanel(tab.id)}
+                    className={cn(
+                      "-mb-px flex items-center justify-center gap-1.5 border-b-2 px-1 py-2.5 text-[11px] font-semibold transition-colors sm:text-xs",
+                      active
+                        ? "border-primary text-primary"
+                        : "border-transparent text-gray-500 hover:text-foreground"
+                    )}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span className="truncate">{tab.label}</span>
+                    {tab.badge > 0 && (
+                      <span
+                        className={cn(
+                          "flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold",
+                          active ? "bg-primary text-white" : "bg-gray-200 text-gray-700 dark:bg-gray-800 dark:text-gray-200"
+                        )}
+                      >
+                        {tab.badge}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           <div className="relative flex-1 overflow-hidden">
-            <div ref={listRef} className="h-full space-y-3 overflow-y-auto px-3 py-3">
+            <div
+              ref={listRef}
+              className="h-full space-y-3 overflow-y-auto overscroll-contain px-3 py-3 sm:px-3.5"
+            >
               {messages.map((message) => (
                 <div
                   key={message.id}
-                  className={cn("flex", message.role === "user" ? "justify-end" : "justify-start")}
+                  className={cn(
+                    "flex items-end gap-2",
+                    message.role === "user" ? "justify-end" : "justify-start"
+                  )}
                 >
+                  {message.role === "assistant" && (
+                    <span className="mb-0.5 hidden h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary sm:flex">
+                      <Sparkles className="h-3.5 w-3.5" />
+                    </span>
+                  )}
                   <div
                     className={cn(
-                      "max-w-[92%] rounded-2xl px-3 py-2 text-sm leading-relaxed",
+                      "min-w-0 rounded-2xl px-3 py-2 text-[13px] leading-relaxed sm:text-sm",
                       message.role === "user"
-                        ? "rounded-br-md bg-primary text-white"
-                        : "rounded-bl-md bg-gray-100 text-foreground dark:bg-gray-900"
+                        ? "max-w-[85%] rounded-br-md bg-primary text-white"
+                        : "max-w-[90%] rounded-bl-md bg-gray-100 text-foreground dark:bg-gray-900 sm:max-w-[85%]"
                     )}
                   >
                     <p className="whitespace-pre-wrap break-words">{message.content}</p>
@@ -630,52 +722,56 @@ export function AiShopAssistant() {
                           return (
                             <li
                               key={product.id}
-                              className="flex gap-2 rounded-xl bg-white p-2 text-foreground shadow-sm dark:bg-gray-950"
+                              className="rounded-xl bg-white p-2 text-foreground shadow-sm dark:bg-gray-950"
                             >
-                              <Link href={`/products/${product.slug}`} className="shrink-0">
-                                <Image
-                                  src={product.images[0]?.url || FALLBACK_SVG}
-                                  alt={product.name}
-                                  width={56}
-                                  height={56}
-                                  className="h-14 w-14 rounded-lg object-cover"
-                                />
-                              </Link>
-                              <div className="min-w-0 flex-1">
-                                <Link
-                                  href={`/products/${product.slug}`}
-                                  className="line-clamp-2 text-xs font-medium hover:text-primary"
-                                >
-                                  {product.name}
+                              <div className="flex gap-2">
+                                <Link href={`/products/${product.slug}`} className="shrink-0">
+                                  <Image
+                                    src={product.images[0]?.url || FALLBACK_SVG}
+                                    alt={product.name}
+                                    width={56}
+                                    height={56}
+                                    className="h-12 w-12 rounded-lg object-cover sm:h-14 sm:w-14"
+                                  />
                                 </Link>
-                                <p className="text-xs font-semibold text-primary">
-                                  {formatPrice(product.price)}
-                                  {product.inStock ? "" : " · sold out"}
-                                </p>
-                                <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
-                                  <button
-                                    type="button"
-                                    onClick={() => addToCart(product)}
-                                    className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline"
+                                <div className="min-w-0 flex-1">
+                                  <Link
+                                    href={`/products/${product.slug}`}
+                                    className="line-clamp-2 text-xs font-medium hover:text-primary"
                                   >
-                                    <ShoppingCart className="h-3 w-3" />
-                                    Add to cart
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      toggleCompare(product);
-                                      setPanel("compare");
-                                    }}
-                                    className={cn(
-                                      "inline-flex items-center gap-1 text-[11px] font-medium hover:underline",
-                                      selected ? "text-green-600" : "text-gray-500"
-                                    )}
-                                  >
-                                    <GitCompareArrows className="h-3 w-3" />
-                                    {selected ? "In comparison" : "Compare"}
-                                  </button>
+                                    {product.name}
+                                  </Link>
+                                  <p className="text-xs font-semibold text-primary">
+                                    {formatPrice(product.price)}
+                                    {product.inStock ? "" : " · sold out"}
+                                  </p>
                                 </div>
+                              </div>
+                              <div className="mt-2 grid grid-cols-2 gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => addToCart(product)}
+                                  className="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg bg-primary/10 px-2 py-1.5 text-[11px] font-semibold text-primary"
+                                >
+                                  <ShoppingCart className="h-3 w-3 shrink-0" />
+                                  <span className="truncate">Add to cart</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    toggleCompare(product);
+                                    setPanel("compare");
+                                  }}
+                                  className={cn(
+                                    "inline-flex min-h-8 items-center justify-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-semibold",
+                                    selected
+                                      ? "border-green-500 text-green-600"
+                                      : "border-border text-gray-500"
+                                  )}
+                                >
+                                  <GitCompareArrows className="h-3 w-3 shrink-0" />
+                                  <span className="truncate">{selected ? "Selected" : "Compare"}</span>
+                                </button>
                               </div>
                             </li>
                           );
@@ -721,25 +817,7 @@ export function AiShopAssistant() {
 
             {panel && (
               <div className="absolute inset-0 flex flex-col bg-white dark:bg-gray-950">
-                <div className="flex items-center justify-between border-b border-border px-3 py-2">
-                  <h3 className="flex items-center gap-1.5 text-sm font-bold">
-                    {panel === "cart" && <ShoppingCart className="h-4 w-4 text-primary" />}
-                    {panel === "compare" && <GitCompareArrows className="h-4 w-4 text-primary" />}
-                    {panel === "checkout" && <MapPin className="h-4 w-4 text-primary" />}
-                    {panel === "order" && <CheckCircle className="h-4 w-4 text-green-600" />}
-                    {panelTitle[panel]}
-                  </h3>
-                  <button
-                    type="button"
-                    onClick={() => setPanel(null)}
-                    className="rounded-lg p-1 text-gray-400 hover:bg-gray-100 hover:text-foreground dark:hover:bg-gray-900"
-                    aria-label="Back to chat"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
-
-                <div className="flex-1 overflow-y-auto p-3">
+                <div className="flex-1 overflow-y-auto p-3 sm:p-3.5">
                   {panel === "cart" && (
                     <div>
                       {cartItems.length === 0 ? (
@@ -830,7 +908,7 @@ export function AiShopAssistant() {
                                   }
                                 }}
                                 placeholder="Coupon code"
-                                className="h-9 min-w-0 flex-1 rounded-lg border border-border bg-transparent px-3 text-xs uppercase outline-none focus:border-primary"
+                                className="h-10 min-w-0 flex-1 rounded-lg border border-border bg-transparent px-3 text-base uppercase outline-none focus:border-primary sm:h-9 sm:text-xs"
                               />
                               <button
                                 type="button"
@@ -902,13 +980,13 @@ export function AiShopAssistant() {
                             Show only differences
                           </label>
 
-                          <div className="-mx-1 overflow-x-auto px-1">
-                            <table className="w-full min-w-[22rem] border-collapse text-left text-[11px]">
+                          <div className="-mx-3 overflow-x-auto overscroll-x-contain px-3">
+                            <table className="w-full min-w-[20rem] border-collapse text-left text-[11px]">
                               <thead>
                                 <tr>
                                   <th
                                     scope="col"
-                                    className="sticky left-0 z-10 w-20 bg-white p-1.5 align-bottom text-[9px] font-bold uppercase tracking-wide text-gray-400 dark:bg-gray-950"
+                                    className="sticky left-0 z-10 w-14 bg-white p-1.5 align-bottom text-[9px] font-bold uppercase tracking-wide text-gray-400 dark:bg-gray-950 sm:w-20"
                                   >
                                     Feature
                                   </th>
@@ -916,7 +994,7 @@ export function AiShopAssistant() {
                                     <th
                                       key={product.id}
                                       scope="col"
-                                      className="min-w-[7.5rem] border-b border-border p-1.5 align-top font-normal"
+                                      className="min-w-[6.5rem] border-b border-border p-1.5 align-top font-normal sm:min-w-[7.5rem]"
                                     >
                                       <div className="relative">
                                         <button
@@ -1100,7 +1178,7 @@ export function AiShopAssistant() {
                               placeholder="e.g. Ahmed Khan"
                               autoComplete="name"
                               className={cn(
-                                "mt-1 h-10 w-full rounded-lg border bg-transparent px-3 text-xs text-foreground outline-none focus:border-primary",
+                                "mt-1 h-11 w-full rounded-lg border bg-transparent px-3 text-base text-foreground outline-none focus:border-primary sm:h-10 sm:text-xs",
                                 checkoutErrors.fullName ? "border-red-400" : "border-border"
                               )}
                             />
@@ -1119,7 +1197,7 @@ export function AiShopAssistant() {
                               inputMode="tel"
                               autoComplete="tel"
                               className={cn(
-                                "mt-1 h-10 w-full rounded-lg border bg-transparent px-3 text-xs text-foreground outline-none focus:border-primary",
+                                "mt-1 h-11 w-full rounded-lg border bg-transparent px-3 text-base text-foreground outline-none focus:border-primary sm:h-10 sm:text-xs",
                                 checkoutErrors.phone ? "border-red-400" : "border-border"
                               )}
                             />
@@ -1149,7 +1227,7 @@ export function AiShopAssistant() {
                               placeholder="House, street and area"
                               autoComplete="street-address"
                               className={cn(
-                                "mt-1 h-10 w-full rounded-lg border bg-transparent px-3 text-xs text-foreground outline-none focus:border-primary",
+                                "mt-1 h-11 w-full rounded-lg border bg-transparent px-3 text-base text-foreground outline-none focus:border-primary sm:h-10 sm:text-xs",
                                 checkoutErrors.address ? "border-red-400" : "border-border"
                               )}
                             />
@@ -1168,7 +1246,7 @@ export function AiShopAssistant() {
                                 placeholder="Lahore"
                                 autoComplete="address-level2"
                                 className={cn(
-                                  "mt-1 h-10 w-full min-w-0 rounded-lg border bg-transparent px-3 text-xs text-foreground outline-none focus:border-primary",
+                                  "mt-1 h-11 w-full min-w-0 rounded-lg border bg-transparent px-3 text-base text-foreground outline-none focus:border-primary sm:h-10 sm:text-xs",
                                   checkoutErrors.city ? "border-red-400" : "border-border"
                                 )}
                               />
@@ -1183,7 +1261,7 @@ export function AiShopAssistant() {
                               <select
                                 value={checkout.state}
                                 onChange={(event) => updateCheckout("state", event.target.value)}
-                                className="mt-1 h-10 w-full min-w-0 rounded-lg border border-border bg-transparent px-2 text-xs text-foreground outline-none focus:border-primary"
+                                className="mt-1 h-11 w-full min-w-0 rounded-lg border border-border bg-transparent px-2 text-base text-foreground outline-none focus:border-primary sm:h-10 sm:text-xs"
                               >
                                 {PROVINCES.map((province) => (
                                   <option key={province} value={province}>
@@ -1201,7 +1279,7 @@ export function AiShopAssistant() {
                               placeholder="54000"
                               inputMode="numeric"
                               autoComplete="postal-code"
-                              className="mt-1 h-10 w-full rounded-lg border border-border bg-transparent px-3 text-xs text-foreground outline-none focus:border-primary"
+                              className="mt-1 h-11 w-full rounded-lg border border-border bg-transparent px-3 text-base text-foreground outline-none focus:border-primary sm:h-10 sm:text-xs"
                             />
                           </label>
                           <div className="grid grid-cols-2 gap-2 pt-1">
@@ -1435,22 +1513,24 @@ export function AiShopAssistant() {
           </div>
 
           {!panel && messages.length <= 2 && (
-            <div className="flex flex-wrap gap-1.5 border-t border-border px-3 pb-2 pt-2">
-              {SUGGESTIONS.map((suggestion) => (
-                <button
-                  key={suggestion}
-                  type="button"
-                  onClick={() => void send(suggestion)}
-                  className="rounded-full border border-border px-2.5 py-1 text-[11px] text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-                >
-                  {suggestion}
-                </button>
-              ))}
+            <div className="border-t border-border px-3 pb-2 pt-2">
+              <div className="flex gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {SUGGESTIONS.map((suggestion) => (
+                  <button
+                    key={suggestion}
+                    type="button"
+                    onClick={() => void send(suggestion)}
+                    className="shrink-0 whitespace-nowrap rounded-full border border-border px-3 py-1.5 text-[11px] text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                  >
+                    {suggestion}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
 
           <form
-            className="flex items-end gap-2 border-t border-border p-2"
+            className="flex items-end gap-2 border-t border-border p-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] sm:pb-2"
             onSubmit={(event) => {
               event.preventDefault();
               void send(input);
@@ -1476,7 +1556,9 @@ export function AiShopAssistant() {
                 maxLength={600}
                 disabled={loading}
                 className={cn(
-                  "w-full resize-none rounded-xl border border-border bg-transparent px-3 py-2.5 pr-12 text-sm leading-snug outline-none",
+                  "w-full resize-none rounded-xl border border-border bg-transparent px-3 py-2.5 pr-12 leading-snug outline-none",
+                  // 16px on phones stops iOS Safari from zooming the page on focus.
+                  "text-base sm:text-sm",
                   "placeholder:text-muted-foreground focus:border-primary disabled:opacity-60"
                 )}
               />
